@@ -24,7 +24,7 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
 | Étape | Attendu (résumé) | Où | État |
 |---|---|---|---|
 | 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | En cours : angle choisi (post-mortems), concept à rédiger dans le README |
-| 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | En cours : nom provisoire, crédits incomplets, pas de maquette |
+| 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | En cours : nom choisi (OpsCafé) à reporter dans le README, crédits incomplets, pas de maquette |
 | 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | À faire |
 | 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | À faire |
 | 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | À faire |
@@ -36,13 +36,16 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
   cause racine, correctifs, leçons) et doit être anonymisée : aucun nom de client, aucune IP,
   aucun secret ni donnée interne. Cet angle guide le processus de contribution, la modération
   et les skills.
+- **Nom du site** (01/12/2026) : **OpsCafé**, avec l'accroche
+  *« Les incidents de prod se racontent autour d'un café »*.
+  Écris toujours « OpsCafé » dans les textes, et `opscafe` (sans accent ni majuscule) dans les
+  URL, noms de fichiers et identifiants. Le dépôt garde son nom `atelier1-site-devops`.
 
 ## Décisions ouvertes
 
 Ces points ne sont pas encore tranchés par l'équipe. **Ne les tranche pas toi-même** :
 signale-les et demande à l'utilisateur si une tâche en dépend.
 
-- Nom définitif du site.
 - Ambition technique : documentation seule, site réellement déployé, ou site avec GitOps commands.
 
 ## Structure prévue
