@@ -40,13 +40,24 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
   *« Les incidents de prod se racontent autour d'un café »*.
   Écris toujours « OpsCafé » dans les textes, et `opscafe` (sans accent ni majuscule) dans les
   URL, noms de fichiers et identifiants. Le dépôt garde son nom `atelier1-site-devops`.
+- **Ambition technique** (01/12/2026) : un **site réellement déployé**, en plus de la
+  documentation attendue :
+  - site statique généré à partir des fichiers Markdown de `content/` ;
+  - déploiement automatique sur GitHub Pages à chaque merge sur `main` ;
+  - 2 ou 3 post-mortems d'exemple ;
+  - une vérification automatique (CI) sur chaque pull request : respect du modèle de
+    post-mortem et absence de données sensibles visibles (IP, secrets).
+
+  Les GitOps commands (`/approve`, `/publish`…) sont **documentées** dans le README comme
+  évolution prévue du processus, mais **ne sont pas implémentées**, sauf décision contraire
+  de l'équipe si elle a de l'avance.
 
 ## Décisions ouvertes
 
 Ces points ne sont pas encore tranchés par l'équipe. **Ne les tranche pas toi-même** :
 signale-les et demande à l'utilisateur si une tâche en dépend.
 
-- Ambition technique : documentation seule, site réellement déployé, ou site avec GitOps commands.
+- Générateur de site statique (Hugo, Jekyll, autre).
 
 ## Structure prévue
 
