@@ -51,13 +51,18 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
   Les GitOps commands (`/approve`, `/publish`…) sont **documentées** dans le README comme
   évolution prévue du processus, mais **ne sont pas implémentées**, sauf décision contraire
   de l'équipe si elle a de l'avance.
+- **Générateur de site** (01/12/2026) : **Hugo**, déployé sur GitHub Pages via le workflow
+  officiel GitHub Actions. Le modèle de post-mortem est fourni sous forme d'**archetype**
+  (`archetypes/postmortems.md`) : un contributeur crée son fichier avec
+  `hugo new postmortems/mon-incident.md`. Utilise un thème existant plutôt que d'écrire
+  des gabarits HTML.
 
 ## Décisions ouvertes
 
 Ces points ne sont pas encore tranchés par l'équipe. **Ne les tranche pas toi-même** :
 signale-les et demande à l'utilisateur si une tâche en dépend.
 
-- Générateur de site statique (Hugo, Jekyll, autre).
+- Aucune pour l'instant. Ajoute ici toute nouvelle question qui demande un choix de l'équipe.
 
 ## Structure prévue
 
@@ -66,14 +71,21 @@ signale-les et demande à l'utilisateur si une tâche en dépend.
 ├── README.md          # présentation du projet et sommaire
 ├── AGENTS.md          # ce fichier
 ├── CLAUDE.md          # renvoie vers AGENTS.md
-├── docs/              # documentation du projet (concept, maquette, contribution, modération)
-├── content/           # contenu publié sur le site (articles, fiches, ressources)
+├── hugo.toml          # configuration du site Hugo
+├── .github/
+│   └── workflows/     # CI : vérification des PR et déploiement GitHub Pages
+├── archetypes/        # modèles Hugo (dont postmortems.md, le modèle de post-mortem)
+├── themes/            # thème Hugo du site
+├── docs/              # documentation du projet (consignes, maquette, contribution, modération)
+├── content/           # contenu publié sur le site
+│   └── postmortems/   # un fichier Markdown par post-mortem
 └── skills/            # un dossier par skill, nommé en kebab-case
     └── nom-du-skill/
         └── SKILL.md   # un SKILL.md par skill
 ```
 
-Ne crée pas d'autre dossier racine sans que ce soit demandé.
+Ne crée pas d'autre dossier racine sans que ce soit demandé (les dossiers `public/` et
+`resources/` générés par Hugo ne doivent pas être commités).
 
 ## Conventions
 
