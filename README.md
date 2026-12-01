@@ -30,5 +30,5 @@ Concevoir un site statique sur le DevOps dont **tout le contenu arrive par des c
 ## Crédits
 
 - Kilian C. ([Vador634](https://github.com/Vador634))
-- Grégory S. ([salagreg](https://github.com/salagreg))
-- [Prénom N.] ([zrawad](https://github.com/zrawad))
+- [Prénom N.] ([salagreg](https://github.com/salagreg))
+- Rawad Z. ([zrawad](https://github.com/zrawad))
