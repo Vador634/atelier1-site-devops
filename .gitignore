@@ -1,0 +1,51 @@
+# --- Windows ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Éditeurs / IDE ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+
+# --- Hugo ---
+public/
+resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# --- Astro ---
+dist/
+.astro/
+
+# --- Environnement et secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Divers ---
+*.log
+.cache/
+.claude/settings.local.json
