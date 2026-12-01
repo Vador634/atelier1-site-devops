@@ -6,7 +6,8 @@ Lis-le en entier avant toute modification.
 ## Contexte du projet
 
 - Atelier EPSI B3 « Contributions communautaires en CI/CD », réalisé en équipe.
-- But : un site communautaire **statique** sur le DevOps, dont le contenu arrive uniquement
+- But : un site communautaire **statique** de retours d'expérience DevOps (post-mortems
+  d'incidents de production), dont le contenu arrive uniquement
   par des contributions Git (fork, branche, pull request, revue, merge, déploiement automatique),
   sur le modèle de Brown Bag Lunch.
 - L'historique Git est évalué : régularité des commits et qualité des messages comptent autant
@@ -22,18 +23,25 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
 
 | Étape | Attendu (résumé) | Où | État |
 |---|---|---|---|
-| 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | En cours : thème DevOps, angle précis à décider |
+| 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | En cours : angle choisi (post-mortems), concept à rédiger dans le README |
 | 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | En cours : nom provisoire, crédits incomplets, pas de maquette |
 | 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | À faire |
 | 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | À faire |
 | 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | À faire |
+
+## Décisions prises
+
+- **Angle du site** (01/12/2026) : retours d'expérience DevOps sous forme de **post-mortems**
+  d'incidents de production. Chaque contribution suit un modèle fixe (contexte, chronologie,
+  cause racine, correctifs, leçons) et doit être anonymisée : aucun nom de client, aucune IP,
+  aucun secret ni donnée interne. Cet angle guide le processus de contribution, la modération
+  et les skills.
 
 ## Décisions ouvertes
 
 Ces points ne sont pas encore tranchés par l'équipe. **Ne les tranche pas toi-même** :
 signale-les et demande à l'utilisateur si une tâche en dépend.
 
-- Angle précis du site (le DevOps en général est trop large).
 - Nom définitif du site.
 - Ambition technique : documentation seule, site réellement déployé, ou site avec GitOps commands.
 
