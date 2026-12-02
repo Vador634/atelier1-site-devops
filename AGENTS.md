@@ -26,8 +26,8 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
 | 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | Fait : concept post-mortems rédigé dans le README |
 | 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | Fait : nom, concept, crédits et maquette (`docs/maquette/`) |
 | 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | Fait : processus avec et sans Git, GitOps commands documentées, premier post-mortem d'exemple |
-| 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | En cours : vérification automatique des PR en place (`docs/verification-automatique.md`), section à rédiger |
-| 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | En cours : skill `rediger-post-mortem` fait (1 sur 2), skill de modération à faire |
+| 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | Fait : 10 options classées dans le README (`docs/verification-automatique.md` pour le détail de la CI) |
+| 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | À faire |
 
 ## Décisions prises
 
