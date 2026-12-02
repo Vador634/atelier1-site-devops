@@ -28,6 +28,19 @@ contributions Git**, à l'image de [Brown Bag Lunch](https://www.brownbaglunch.f
 OpsCafé rassemble des **post-mortems d'incidents de production** : pannes, fausses manips,
 déploiements ratés… racontés par celles et ceux qui les ont vécus, pour que tout le monde en tire des leçons.
 
+### Pour qui ?
+
+OpsCafé s'adresse aux professionnels francophones qui font tourner la production :
+
+- **SRE, ops et ingénieurs plateforme**, qui vivent les incidents en première ligne ;
+- **développeurs**, dont le code finit toujours par rencontrer la prod ;
+- **étudiants et juniors**, qui apprennent plus vite des erreurs des autres que des leurs.
+
+On y vient pour **lire** un incident qui ressemble au sien, ou pour **raconter** le sien
+afin que d'autres ne le revivent pas.
+
+### Le modèle de post-mortem
+
 Chaque post-mortem suit le même modèle :
 
 1. **Contexte** : l'environnement et ce qui était en cours ;
