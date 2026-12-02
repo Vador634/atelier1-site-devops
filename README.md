@@ -82,7 +82,13 @@ raconter un incident et laisser l'équipe le rédiger.
 
 ### Parcours avec Git
 
-Prérequis : [Git](https://git-scm.com) et [Hugo](https://gohugo.io) (version extended).
+Prérequis : [Git](https://git-scm.com) et [Hugo](https://gohugo.io) (version extended,
+**0.158 ou plus**, imposée par le thème). Si Hugo ne peut pas être installé ou lancé sur votre
+poste, l'image Docker officielle fait la même chose :
+`docker run --rm -v "${PWD}:/project" ghcr.io/gohugoio/hugo:v0.171.0 <commande>`.
+
+Les membres de l'équipe, qui ont un accès en écriture au dépôt, sautent l'étape 1 :
+ils clonent directement le dépôt principal et y poussent leur branche.
 
 1. **Forker** le dépôt sur GitHub (bouton « Fork »).
 2. **Cloner** son fork et récupérer le thème :
@@ -95,7 +101,9 @@ Prérequis : [Git](https://git-scm.com) et [Hugo](https://gohugo.io) (version ex
    commentaires d'aide, puis passer `draft: false`.
 6. **Anonymiser** : aucun nom de client, aucune IP, aucun secret ni donnée interne ;
    ton blameless.
-7. **Vérifier** le rendu en local avec `hugo server`.
+7. **Vérifier** le rendu en local avec `hugo server`, et le respect du modèle avec
+   `python .github/scripts/verifier-postmortems.py content/postmortems`
+   (le même contrôle que la CI).
 8. **Commiter** avec un message en français au format Conventional Commits, par exemple
    `feat: ajoute le post-mortem « panne de disque sur le cluster de logs »`.
 9. **Pousser** la branche vers son fork et **ouvrir une pull request** vers `main`.
