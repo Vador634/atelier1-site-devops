@@ -16,11 +16,11 @@ La régularité des commits et la qualité de leurs messages font partie intégr
 
 ## Objectif du projet
 
-Concevoir un site statique sur le DevOps dont **tout le contenu arrive par des contributions Git**,
-à l'image de [Brown Bag Lunch](https://www.brownbaglunch.fr/) :
+Concevoir un site statique de retours d'expérience DevOps dont **tout le contenu arrive par des
+contributions Git**, à l'image de [Brown Bag Lunch](https://www.brownbaglunch.fr/) :
 
-- chaque contribution (article, fiche, ressource) est proposée par pull request ;
-- elle est relue et validée avant d'être fusionnée ;
+- chaque post-mortem est proposé par pull request ;
+- il est vérifié automatiquement, puis relu et validé par un membre de l'équipe avant d'être fusionné ;
 - chaque merge sur `main` déclenche la reconstruction et le déploiement du site.
 
 ## Concept
