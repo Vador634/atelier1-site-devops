@@ -52,7 +52,20 @@ Chaque post-mortem suit le même modèle :
 Les contributions doivent être **anonymisées** : aucun nom de client, aucune adresse IP,
 aucun secret ni donnée interne.
 
-Côté technique, le site est généré avec **Hugo** à partir des fichiers Markdown de `content/`
+### Un esprit blameless
+
+Sur OpsCafé, on cherche **des causes, pas des coupables**. Un incident est presque toujours
+le résultat d'un système (processus, outils, alertes, fatigue…) et rarement de la faute
+d'une seule personne. Les post-mortems décrivent donc des faits et des décisions,
+sans désigner ni juger personne.
+
+C'est l'esprit de la machine à café : on y raconte sa pire mise en prod sans crainte,
+parce que tout le monde en a une. Cette règle guide aussi la modération : une contribution
+qui accuse ou humilie quelqu'un est refusée, même si elle est techniquement juste.
+
+### Côté technique
+
+Le site est généré avec **Hugo** à partir des fichiers Markdown de `content/`
 et déployé automatiquement sur **GitHub Pages** à chaque merge sur `main`.
 Une vérification automatique (CI) contrôle chaque pull request : respect du modèle
 de post-mortem et absence de données sensibles visibles.
