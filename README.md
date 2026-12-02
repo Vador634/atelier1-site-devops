@@ -16,17 +16,30 @@ La régularité des commits et la qualité de leurs messages font partie intégr
 
 ## Objectif du projet
 
-Concevoir un site statique sur le DevOps dont **tout le contenu arrive par des contributions Git**,
-à l'image de [Brown Bag Lunch](https://www.brownbaglunch.fr/) :
+Concevoir un site statique de retours d'expérience DevOps dont **tout le contenu arrive par des
+contributions Git**, à l'image de [Brown Bag Lunch](https://www.brownbaglunch.fr/) :
 
-- chaque contribution (article, fiche, ressource) est proposée par pull request ;
-- elle est relue et validée avant d'être fusionnée ;
+- chaque post-mortem est proposé par pull request ;
+- il est vérifié automatiquement, puis relu et validé par un membre de l'équipe avant d'être fusionné ;
 - chaque merge sur `main` déclenche la reconstruction et le déploiement du site.
 
 ## Concept
 
 OpsCafé rassemble des **post-mortems d'incidents de production** : pannes, fausses manips,
 déploiements ratés… racontés par celles et ceux qui les ont vécus, pour que tout le monde en tire des leçons.
+
+### Pour qui ?
+
+OpsCafé s'adresse aux professionnels francophones qui font tourner la production :
+
+- **SRE, ops et ingénieurs plateforme**, qui vivent les incidents en première ligne ;
+- **développeurs**, dont le code finit toujours par rencontrer la prod ;
+- **étudiants et juniors**, qui apprennent plus vite des erreurs des autres que des leurs.
+
+On y vient pour **lire** un incident qui ressemble au sien, ou pour **raconter** le sien
+afin que d'autres ne le revivent pas.
+
+### Le modèle de post-mortem
 
 Chaque post-mortem suit le même modèle :
 
@@ -39,7 +52,20 @@ Chaque post-mortem suit le même modèle :
 Les contributions doivent être **anonymisées** : aucun nom de client, aucune adresse IP,
 aucun secret ni donnée interne.
 
-Côté technique, le site est généré avec **Hugo** à partir des fichiers Markdown de `content/`
+### Un esprit blameless
+
+Sur OpsCafé, on cherche **des causes, pas des coupables**. Un incident est presque toujours
+le résultat d'un système (processus, outils, alertes, fatigue…) et rarement de la faute
+d'une seule personne. Les post-mortems décrivent donc des faits et des décisions,
+sans désigner ni juger personne.
+
+C'est l'esprit de la machine à café : on y raconte sa pire mise en prod sans crainte,
+parce que tout le monde en a une. Cette règle guide aussi la modération : une contribution
+qui accuse ou humilie quelqu'un est refusée, même si elle est techniquement juste.
+
+### Côté technique
+
+Le site est généré avec **Hugo** à partir des fichiers Markdown de `content/`
 et déployé automatiquement sur **GitHub Pages** à chaque merge sur `main`.
 Une vérification automatique (CI) contrôle chaque pull request : respect du modèle
 de post-mortem et absence de données sensibles visibles.
