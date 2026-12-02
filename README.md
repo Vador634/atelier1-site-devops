@@ -41,13 +41,17 @@ afin que d'autres ne le revivent pas.
 
 ### Le modèle de post-mortem
 
-Chaque post-mortem suit le même modèle :
+Chaque post-mortem suit le même modèle, fourni par l'archetype Hugo `archetypes/postmortems.md` :
 
 1. **Contexte** : l'environnement et ce qui était en cours ;
 2. **Chronologie** : le déroulé de l'incident, de la détection à la résolution ;
-3. **Cause racine** : ce qui a réellement provoqué l'incident ;
-4. **Correctifs** : ce qui a été fait, à chaud puis à froid ;
-5. **Leçons** : ce que l'équipe retient et change.
+3. **Impact** : les services et utilisateurs touchés, la durée, les conséquences ;
+4. **Cause racine** : ce qui a réellement provoqué l'incident ;
+5. **Correctifs** : ce qui a été fait, à chaud puis à froid ;
+6. **Leçons apprises** : ce que l'équipe retient et change.
+
+Le front matter de chaque fichier renseigne : `title`, `date`, `draft`, `auteur`, `gravite`
+(`mineure`, `majeure` ou `critique`), `duree_incident`, `technologies` et `tags`.
 
 Les contributions doivent être **anonymisées** : aucun nom de client, aucune adresse IP,
 aucun secret ni donnée interne.
@@ -69,6 +73,60 @@ Le site est généré avec **Hugo** à partir des fichiers Markdown de `content/
 et déployé automatiquement sur **GitHub Pages** à chaque merge sur `main`.
 Une vérification automatique (CI) contrôle chaque pull request : respect du modèle
 de post-mortem et absence de données sensibles visibles.
+
+## Contribuer
+
+Tout le contenu d'OpsCafé arrive par contribution. Il existe deux parcours : un parcours
+**avec Git**, pour proposer directement un post-mortem, et un parcours **sans Git**, pour
+raconter un incident et laisser l'équipe le rédiger.
+
+### Parcours avec Git
+
+Prérequis : [Git](https://git-scm.com) et [Hugo](https://gohugo.io) (version extended).
+
+1. **Forker** le dépôt sur GitHub (bouton « Fork »).
+2. **Cloner** son fork et récupérer le thème :
+   `git clone https://github.com/<votre-compte>/atelier1-site-devops.git`, puis
+   `git submodule update --init`.
+3. **Créer une branche** dédiée : `git checkout -b post-mortem/mon-incident`.
+4. **Générer le fichier** avec le modèle : `hugo new postmortems/mon-incident.md`
+   (nom en kebab-case, sans accent).
+5. **Rédiger** le post-mortem : remplir le front matter et les 6 sections, supprimer les
+   commentaires d'aide, puis passer `draft: false`.
+6. **Anonymiser** : aucun nom de client, aucune IP, aucun secret ni donnée interne ;
+   ton blameless.
+7. **Vérifier** le rendu en local avec `hugo server`.
+8. **Commiter** avec un message en français au format Conventional Commits, par exemple
+   `feat: ajoute le post-mortem « panne de disque sur le cluster de logs »`.
+9. **Pousser** la branche vers son fork et **ouvrir une pull request** vers `main`.
+   Le modèle de PR propose une check-list du modèle et de l'anonymisation à cocher.
+10. **Vérification automatique** : la CI contrôle le modèle, les données sensibles et la
+    construction du site, et signale les problèmes dans la PR.
+11. **Revue** : un membre de l'équipe relit, demande des corrections si besoin, puis approuve.
+12. **Merge et déploiement** : à la fusion sur `main`, le site est reconstruit et publié
+    automatiquement sur GitHub Pages.
+
+### Parcours sans Git
+
+Vous n'êtes pas à l'aise avec Git ? Ouvrez une issue avec le modèle
+**« Proposer un incident »** (onglet *Issues*, puis *New issue*) et racontez l'incident avec
+vos mots, en respectant les règles d'anonymisation. Un membre de l'équipe le transformera en
+post-mortem et ouvrira la pull request, en vous citant comme auteur si vous le souhaitez.
+
+### GitOps commands (évolution prévue)
+
+> Ces commandes sont **documentées mais pas encore implémentées**. Elles décrivent l'évolution
+> prévue du processus : piloter la vie d'une contribution depuis un commentaire de pull request.
+
+| Commande | Effet prévu |
+|---|---|
+| `/approve` | Approuve la contribution une fois la revue terminée. |
+| `/publish` | Fusionne la PR approuvée et déclenche le déploiement. |
+| `/label <nom>` | Ajoute un label (`à-corriger`, `anonymisation`, `prêt`…). |
+| `/changes` | Demande des modifications et notifie l'auteur. |
+
+L'implémentation pourrait reposer sur un workflow GitHub Actions déclenché par l'événement
+`issue_comment`, réservé aux relecteurs de l'équipe.
 
 ## Sommaire
 
