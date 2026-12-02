@@ -1,0 +1,29 @@
+baseURL = "https://vador634.github.io/atelier1-site-devops/"
+locale = "fr-FR"
+defaultContentLanguage = "fr"
+title = "OpsCafé"
+theme = "papermod"
+
+enableRobotsTXT = true
+
+[params]
+  description = "Les incidents de prod se racontent autour d'un café"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  ShowToc = true
+
+  [params.homeInfoParams]
+    Title = "OpsCafé"
+    Content = """
+*Les incidents de prod se racontent autour d'un café.*
+
+OpsCafé rassemble des post-mortems d'incidents de production, anonymisés et proposés par la communauté via des pull requests.
+"""
+
+[menus]
+  [[menus.main]]
+    name = "Post-mortems"
+    pageRef = "/postmortems"
+    weight = 10
