@@ -12,7 +12,7 @@ Lis-le en entier avant toute modification.
   sur le modèle de Brown Bag Lunch.
 - L'historique Git est évalué : régularité des commits et qualité des messages comptent autant
   que le contenu.
-- Équipe de 3 : Kilian C. (Vador634, propriétaire du dépôt), Grégory S. (salagreg) et zrawad.
+- Équipe de 3 : Kilian C. (Vador634, propriétaire du dépôt), Grégory S. (salagreg) et Rawad Z. (zrawad).
 - **Livrable** : ce dépôt public GitHub, envoyé au formateur **avant le 14/12/2026**.
 - **Énoncé de référence** : [`docs/consignes-atelier.md`](docs/consignes-atelier.md).
   Relis-le avant toute tâche liée à une étape de l'atelier, et ne le modifie pas.
@@ -23,8 +23,8 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
 
 | Étape | Attendu (résumé) | Où | État |
 |---|---|---|---|
-| 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | En cours : angle choisi (post-mortems), concept à rédiger dans le README |
-| 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | En cours : nom choisi (OpsCafé) à reporter dans le README, crédits incomplets, pas de maquette |
+| 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | Fait : concept post-mortems rédigé dans le README |
+| 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | En cours : nom, concept et crédits dans le README, maquette à faire |
 | 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | À faire |
 | 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | À faire |
 | 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | À faire |

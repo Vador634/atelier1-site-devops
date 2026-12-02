@@ -1,6 +1,8 @@
-# DevOps Communautaire (titre provisoire)
+# OpsCafé
 
-Site communautaire statique autour du DevOps, alimenté par les contributions de sa communauté via Git.
+> *Les incidents de prod se racontent autour d'un café.*
+
+Site communautaire statique de retours d'expérience DevOps, alimenté par les contributions de sa communauté via Git.
 
 ## Contexte
 
@@ -19,9 +21,30 @@ Concevoir un site statique sur le DevOps dont **tout le contenu arrive par des c
 - elle est relue et validée avant d'être fusionnée ;
 - chaque merge sur `main` déclenche la reconstruction et le déploiement du site.
 
+## Concept
+
+OpsCafé rassemble des **post-mortems d'incidents de production** : pannes, fausses manips,
+déploiements ratés… racontés par celles et ceux qui les ont vécus, pour que tout le monde en tire des leçons.
+
+Chaque post-mortem suit le même modèle :
+
+1. **Contexte** : l'environnement et ce qui était en cours ;
+2. **Chronologie** : le déroulé de l'incident, de la détection à la résolution ;
+3. **Cause racine** : ce qui a réellement provoqué l'incident ;
+4. **Correctifs** : ce qui a été fait, à chaud puis à froid ;
+5. **Leçons** : ce que l'équipe retient et change.
+
+Les contributions doivent être **anonymisées** : aucun nom de client, aucune adresse IP,
+aucun secret ni donnée interne.
+
+Côté technique, le site est généré avec **Hugo** à partir des fichiers Markdown de `content/`
+et déployé automatiquement sur **GitHub Pages** à chaque merge sur `main`.
+Une vérification automatique (CI) contrôle chaque pull request : respect du modèle
+de post-mortem et absence de données sensibles visibles.
+
 ## Sommaire
 
-- **Concept** : *à venir*
+- **Concept** : [voir ci-dessus](#concept)
 - **Maquette** : *à venir*
 - **Contribuer** : *à venir*
 - **Modération** : *à venir*
@@ -30,5 +53,5 @@ Concevoir un site statique sur le DevOps dont **tout le contenu arrive par des c
 ## Crédits
 
 - Kilian C. ([Vador634](https://github.com/Vador634))
-- [Prénom N.] ([salagreg](https://github.com/salagreg))
+- Grégory S. ([salagreg](https://github.com/salagreg))
 - Rawad Z. ([zrawad](https://github.com/zrawad))
