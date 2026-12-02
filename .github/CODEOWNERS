@@ -1,0 +1,3 @@
+# Relecteur demandé automatiquement sur chaque pull request.
+# Une PR doit être approuvée par un relecteur avant d'être fusionnée.
+* @Vador634
