@@ -6,11 +6,63 @@ Lis-le en entier avant toute modification.
 ## Contexte du projet
 
 - Atelier EPSI B3 « Contributions communautaires en CI/CD », réalisé en équipe.
-- But : un site communautaire **statique** sur le DevOps, dont le contenu arrive uniquement
+- But : un site communautaire **statique** de retours d'expérience DevOps (post-mortems
+  d'incidents de production), dont le contenu arrive uniquement
   par des contributions Git (fork, branche, pull request, revue, merge, déploiement automatique),
   sur le modèle de Brown Bag Lunch.
 - L'historique Git est évalué : régularité des commits et qualité des messages comptent autant
   que le contenu.
+- Équipe de 3 : Kilian C. (Vador634, propriétaire du dépôt), Grégory S. (salagreg) et zrawad.
+- **Livrable** : ce dépôt public GitHub, envoyé au formateur **avant le 14/12/2026**.
+- **Énoncé de référence** : [`docs/consignes-atelier.md`](docs/consignes-atelier.md).
+  Relis-le avant toute tâche liée à une étape de l'atelier, et ne le modifie pas.
+
+## Avancement des étapes
+
+Mets à jour cette liste quand une étape progresse (dans le même commit que le travail concerné).
+
+| Étape | Attendu (résumé) | Où | État |
+|---|---|---|---|
+| 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | En cours : angle choisi (post-mortems), concept à rédiger dans le README |
+| 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | En cours : nom choisi (OpsCafé) à reporter dans le README, crédits incomplets, pas de maquette |
+| 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | À faire |
+| 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | À faire |
+| 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | À faire |
+
+## Décisions prises
+
+- **Angle du site** (01/12/2026) : retours d'expérience DevOps sous forme de **post-mortems**
+  d'incidents de production. Chaque contribution suit un modèle fixe (contexte, chronologie,
+  cause racine, correctifs, leçons) et doit être anonymisée : aucun nom de client, aucune IP,
+  aucun secret ni donnée interne. Cet angle guide le processus de contribution, la modération
+  et les skills.
+- **Nom du site** (01/12/2026) : **OpsCafé**, avec l'accroche
+  *« Les incidents de prod se racontent autour d'un café »*.
+  Écris toujours « OpsCafé » dans les textes, et `opscafe` (sans accent ni majuscule) dans les
+  URL, noms de fichiers et identifiants. Le dépôt garde son nom `atelier1-site-devops`.
+- **Ambition technique** (01/12/2026) : un **site réellement déployé**, en plus de la
+  documentation attendue :
+  - site statique généré à partir des fichiers Markdown de `content/` ;
+  - déploiement automatique sur GitHub Pages à chaque merge sur `main` ;
+  - 2 ou 3 post-mortems d'exemple ;
+  - une vérification automatique (CI) sur chaque pull request : respect du modèle de
+    post-mortem et absence de données sensibles visibles (IP, secrets).
+
+  Les GitOps commands (`/approve`, `/publish`…) sont **documentées** dans le README comme
+  évolution prévue du processus, mais **ne sont pas implémentées**, sauf décision contraire
+  de l'équipe si elle a de l'avance.
+- **Générateur de site** (01/12/2026) : **Hugo**, déployé sur GitHub Pages via le workflow
+  officiel GitHub Actions. Le modèle de post-mortem est fourni sous forme d'**archetype**
+  (`archetypes/postmortems.md`) : un contributeur crée son fichier avec
+  `hugo new postmortems/mon-incident.md`. Utilise un thème existant plutôt que d'écrire
+  des gabarits HTML.
+
+## Décisions ouvertes
+
+Ces points ne sont pas encore tranchés par l'équipe. **Ne les tranche pas toi-même** :
+signale-les et demande à l'utilisateur si une tâche en dépend.
+
+- Aucune pour l'instant. Ajoute ici toute nouvelle question qui demande un choix de l'équipe.
 
 ## Structure prévue
 
@@ -19,14 +71,21 @@ Lis-le en entier avant toute modification.
 ├── README.md          # présentation du projet et sommaire
 ├── AGENTS.md          # ce fichier
 ├── CLAUDE.md          # renvoie vers AGENTS.md
-├── docs/              # documentation du projet (concept, maquette, contribution, modération)
-├── content/           # contenu publié sur le site (articles, fiches, ressources)
+├── hugo.toml          # configuration du site Hugo
+├── .github/
+│   └── workflows/     # CI : vérification des PR et déploiement GitHub Pages
+├── archetypes/        # modèles Hugo (dont postmortems.md, le modèle de post-mortem)
+├── themes/            # thème Hugo du site
+├── docs/              # documentation du projet (consignes, maquette, contribution, modération)
+├── content/           # contenu publié sur le site
+│   └── postmortems/   # un fichier Markdown par post-mortem
 └── skills/            # un dossier par skill, nommé en kebab-case
     └── nom-du-skill/
         └── SKILL.md   # un SKILL.md par skill
 ```
 
-Ne crée pas d'autre dossier racine sans que ce soit demandé.
+Ne crée pas d'autre dossier racine sans que ce soit demandé (les dossiers `public/` et
+`resources/` générés par Hugo ne doivent pas être commités).
 
 ## Conventions
 
