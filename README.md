@@ -132,7 +132,7 @@ L'implémentation pourrait reposer sur un workflow GitHub Actions déclenché pa
 
 - **Concept** : [voir ci-dessus](#concept)
 - **Maquette** : *à venir*
-- **Contribuer** : *à venir*
+- **Contribuer** : [parcours avec et sans Git, GitOps commands](#contribuer)
 - **Modération** : *à venir*
 - **Skills** : *à venir*
 
