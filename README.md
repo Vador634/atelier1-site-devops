@@ -74,6 +74,28 @@ et déployé automatiquement sur **GitHub Pages** à chaque merge sur `main`.
 Une vérification automatique (CI) contrôle chaque pull request : respect du modèle
 de post-mortem et absence de données sensibles visibles.
 
+## Maquette
+
+La maquette d'OpsCafé a été générée avec [Stitch](https://stitch.withgoogle.com/), puis
+capturée en images. Elle montre le **rendu visé** : le site actuel utilise le thème Hugo
+PaperMod, plus sobre. Tous les incidents, noms et chiffres affichés sont **fictifs**.
+
+| Accueil | Post-mortem | Contribuer |
+|---|---|---|
+| [![Page d'accueil](docs/maquette/accueil.png)](docs/maquette/accueil.png) | [![Page d'un post-mortem](docs/maquette/post-mortem.png)](docs/maquette/post-mortem.png) | [![Page Contribuer](docs/maquette/contribuer.png)](docs/maquette/contribuer.png) |
+| Accroche, filtres par gravité et technologie, cartes d'incidents avec leur leçon clé | Récit en sections, chronologie horodatée, fiche d'incident, bandeau blameless | Parcours en 5 étapes, règles d'or, commande `hugo new` |
+
+Les sources se trouvent dans [`docs/maquette/`](docs/maquette/) :
+
+- `accueil.html`, `post-mortem.html` et `contribuer.html` : les pages navigables générées par
+  Stitch (à ouvrir dans un navigateur ; les filtres de l'accueil fonctionnent) ;
+- `design-system.md` : le guide de style (couleurs, typographies, espacements, ton).
+
+> **Écarts connus avec le modèle de post-mortem.** La maquette a été réalisée avant que le
+> modèle ne soit fixé : elle affiche une gravité `SEV1` / `SEV2` / `SEV3` au lieu de
+> `critique` / `majeure` / `mineure`, et la page post-mortem n'a pas de section **Impact**.
+> C'est le modèle décrit plus haut qui fait foi.
+
 ## Contribuer
 
 Tout le contenu d'OpsCafé arrive par contribution. Il existe deux parcours : un parcours
@@ -139,7 +161,7 @@ L'implémentation pourrait reposer sur un workflow GitHub Actions déclenché pa
 ## Sommaire
 
 - **Concept** : [voir ci-dessus](#concept)
-- **Maquette** : *à venir*
+- **Maquette** : [captures et sources Stitch](#maquette)
 - **Contribuer** : [parcours avec et sans Git, GitOps commands](#contribuer)
 - **Modération** : *à venir*
 - **Skills** : *à venir*
