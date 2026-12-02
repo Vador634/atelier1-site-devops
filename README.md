@@ -158,12 +158,170 @@ post-mortem et ouvrira la pull request, en vous citant comme auteur si vous le s
 L'implémentation pourrait reposer sur un workflow GitHub Actions déclenché par l'événement
 `issue_comment`, réservé aux relecteurs de l'équipe.
 
+## Modération des contributions
+
+Un post-mortem mal anonymisé peut exposer une entreprise, et un récit qui désigne un coupable
+trahit l'esprit du site. La modération doit donc **bloquer les risques graves** avant toute
+publication, puis **faire gagner du temps aux relecteurs** quand les contributions affluent.
+
+Les options sont classées **par priorité décroissante** :
+
+1. d'abord ce qui empêche une fuite de données ou une publication sans relecture ;
+2. ensuite ce qui accélère la relecture humaine ;
+3. enfin ce qui ne devient utile qu'en cas d'afflux important.
+
+| # | Option | État |
+|---|---|---|
+| 1 | [Vérification automatique du modèle](#1-vérification-automatique-du-modèle) | ✅ En place |
+| 2 | [Détection des données sensibles](#2-détection-des-données-sensibles) | ✅ En place, à étendre |
+| 3 | [Protection de la branche `main`](#3-protection-de-la-branche-main) | ⚠️ Partielle |
+| 4 | [Check-lists dans les modèles de PR et d'issue](#4-check-lists-dans-les-modèles-de-pr-et-dissue) | ✅ En place |
+| 5 | [Étiquetage automatique](#5-étiquetage-automatique) | À faire |
+| 6 | [Pré-relecture assistée par IA](#6-pré-relecture-assistée-par-ia) | À faire |
+| 7 | [Score de qualité automatique](#7-score-de-qualité-automatique) | À faire |
+| 8 | [Filtrage anti-spam](#8-filtrage-anti-spam) | À faire |
+| 9 | [Signalement après publication](#9-signalement-après-publication) | À faire |
+| 10 | [Détection des doublons](#10-détection-des-doublons) | À faire |
+
+### 1. Vérification automatique du modèle
+
+- **Description** : sur chaque pull request qui touche `content/postmortems/`, la CI vérifie
+  les métadonnées obligatoires, la valeur de `gravite`, le format de l'auteur (« Prénom I. »),
+  la présence et l'ordre des 6 sections, puis que le site se construit.
+- **Valeur** : le relecteur n'a plus à contrôler la forme et se concentre sur le fond.
+  Le contributeur reçoit un retour précis en quelques minutes, sans attendre un humain.
+- **Faisabilité** : ✅ en place. Script `.github/scripts/verifier-postmortems.py`, lancé par le
+  workflow `verification-postmortems.yml` (jobs « Respect du modèle » et « Construction du site »).
+  Le même script peut être lancé en local avant de pousser. Détails dans
+  [`docs/verification-automatique.md`](docs/verification-automatique.md).
+
+### 2. Détection des données sensibles
+
+- **Description** : la CI bloque une contribution qui contient une adresse IP, une adresse
+  e-mail ou un secret (token, clé d'API, mot de passe).
+- **Valeur** : c'est le risque le plus grave pour OpsCafé, car une fuite publiée reste dans
+  l'historique Git et dans les caches des moteurs de recherche. La détection automatique
+  rattrape les oublis humains, fréquents quand on copie des logs.
+- **Faisabilité** : ✅ en place pour les IP et e-mails (expressions régulières du script de
+  vérification) et pour les secrets ([gitleaks](https://github.com/gitleaks/gitleaks), job
+  « Absence de secrets »). Pistes d'extension :
+  - repérer les noms de domaine internes (`.local`, `.internal`, `.corp`) et les noms de machine ;
+  - signaler les noms propres avec un modèle de reconnaissance d'entités en français
+    (par exemple spaCy `fr_core_news_sm`), sous forme d'**avertissement** non bloquant,
+    car les faux positifs sont fréquents.
+
+### 3. Protection de la branche `main`
+
+- **Description** : aucune modification n'arrive sur `main` sans pull request, sans
+  vérifications réussies et sans approbation d'un relecteur.
+- **Valeur** : comme chaque merge publie automatiquement le site, c'est le **verrou** qui
+  garantit qu'aucun contenu n'est mis en ligne sans relecture humaine. Sans lui, les options 1
+  et 2 ne sont que des alertes qu'on peut ignorer.
+- **Faisabilité** : ⚠️ partielle. Le fichier `.github/CODEOWNERS` demande déjà automatiquement
+  une relecture. Il reste à activer, dans *Settings > Rules > Rulesets* (droits administrateur,
+  quelques minutes) :
+  - pull request obligatoire, avec au moins **une approbation** ;
+  - réussite obligatoire des jobs « Respect du modèle », « Absence de secrets » et
+    « Construction du site » ;
+  - annulation des approbations quand de nouveaux commits sont poussés ;
+  - interdiction des force-push.
+
+  Pour qu'un membre ne soit pas seul à pouvoir approuver, CODEOWNERS doit lister plusieurs
+  relecteurs.
+
+### 4. Check-lists dans les modèles de PR et d'issue
+
+- **Description** : le modèle de pull request fait cocher au contributeur le respect du modèle
+  et chaque règle d'anonymisation ; le modèle d'issue « Proposer un incident » rappelle les
+  mêmes règles aux contributeurs sans Git.
+- **Valeur** : le contributeur vérifie lui-même son texte **avant** la relecture, ce qui
+  réduit les allers-retours. C'est aussi une trace : il a déclaré avoir anonymisé.
+- **Faisabilité** : ✅ en place (`.github/PULL_REQUEST_TEMPLATE.md` et
+  `.github/ISSUE_TEMPLATE/proposer-un-incident.md`). Piste : convertir le modèle d'issue en
+  formulaire YAML (*issue form*) pour rendre la gravité, la durée et la case d'anonymisation
+  obligatoires.
+
+### 5. Étiquetage automatique
+
+- **Description** : chaque pull request reçoit automatiquement des labels tirés de ses
+  métadonnées, par exemple `gravite:critique` ou `techno:kubernetes`, ainsi qu'un label de
+  type (`nouveau-post-mortem`, `correction`, `site`).
+- **Valeur** : les relecteurs filtrent la file d'attente en un clic et se répartissent les
+  PR selon leurs compétences (un expert Kubernetes prend les incidents Kubernetes).
+- **Faisabilité** : simple. L'action [`actions/labeler`](https://github.com/actions/labeler)
+  pose les labels de type selon les fichiers modifiés. Pour les labels de gravité et de
+  technologie, un court script lit le front matter et appelle `gh pr edit --add-label`.
+  Attention aux PR venant de forks : leur jeton est en lecture seule, il faut donc un workflow
+  `pull_request_target` qui **ne lance jamais** le code de la PR.
+
+### 6. Pré-relecture assistée par IA
+
+- **Description** : une IA relit la contribution avant l'humain et commente ce que les
+  règles automatiques ne savent pas juger : ton blameless, anonymisation fine (un nom de
+  produit interne, un collègue cité), cohérence entre la chronologie et la cause racine,
+  qualité des leçons.
+- **Valeur** : le relecteur humain reçoit une PR déjà débroussaillée et une liste de points à
+  vérifier. C'est le principal gain de temps en cas d'afflux.
+- **Faisabilité** : moyenne. Le skill [`moderer-post-mortem`](skills/) (issue #12) décrit la
+  procédure pour qu'un modérateur la lance avec son assistant IA. Pour l'automatiser, un
+  workflow peut appeler l'API d'un modèle de langage et publier son avis en commentaire.
+  L'avis reste **consultatif** : la décision finale appartient toujours à un humain, et la clé
+  d'API est stockée dans les secrets GitHub, jamais exposée aux PR venant de forks.
+
+### 7. Score de qualité automatique
+
+- **Description** : la CI calcule une note sur 100 à partir de critères objectifs :
+  longueur de chaque section, nombre d'étapes horodatées dans la chronologie, présence de
+  correctifs à chaud **et** à froid, nombre de leçons, tags renseignés. La note est publiée en
+  commentaire avec le détail des points perdus.
+- **Valeur** : les relecteurs traitent d'abord les contributions les plus abouties, et les
+  contributeurs savent exactement quoi améliorer sans attendre de retour humain.
+- **Faisabilité** : simple, en étendant `verifier-postmortems.py` (sortie dans le résumé du
+  job, ou commentaire via `actions/github-script`). Un label `score:élevé` ou `score:à-enrichir`
+  peut s'ajouter à l'étiquetage de l'option 5. Le score **classe** les PR, il ne les bloque pas.
+
+### 8. Filtrage anti-spam
+
+- **Description** : limiter les abus quand le site devient visible : PR publicitaires,
+  contenus générés en masse, comptes jetables.
+- **Valeur** : protège le temps des relecteurs et les minutes de CI. Peu utile tant que la
+  communauté est petite, indispensable en cas d'afflux.
+- **Faisabilité** : réglages GitHub, sans code :
+  - *Settings > Actions* : exiger une approbation avant de lancer la CI sur les PR des
+    premiers contributeurs ;
+  - *Settings > Moderation* : limites d'interaction temporaires en cas d'attaque ;
+  - l'action [`actions/stale`](https://github.com/actions/stale) ferme les PR abandonnées
+    depuis 30 jours, après un avertissement.
+
+### 9. Signalement après publication
+
+- **Description** : un lecteur peut signaler un post-mortem déjà publié (donnée sensible
+  oubliée, propos accusateur, erreur technique) via un modèle d'issue « Signaler un
+  post-mortem ».
+- **Valeur** : la relecture n'est jamais parfaite. Ce filet de sécurité permet de corriger
+  ou retirer un contenu rapidement, ce qui rassure les contributeurs et les entreprises.
+- **Faisabilité** : simple. Un modèle d'issue avec le label `signalement` et un lien
+  « Signaler » en bas de chaque page (gabarit Hugo). Le retrait passe par une PR qui
+  repasse le post-mortem en `draft: true` ou annule son ajout avec `git revert` : le site est
+  republié automatiquement. Si un secret a fuité, il faut en plus le **révoquer**, car il reste
+  dans l'historique Git.
+
+### 10. Détection des doublons
+
+- **Description** : signaler une contribution dont le titre ou les tags ressemblent fortement
+  à un post-mortem existant.
+- **Valeur** : faible tant que le site compte peu de récits ; utile à grande échelle pour
+  éviter dix variantes du même incident et orienter le contributeur vers un enrichissement.
+- **Faisabilité** : simple. Un script compare le titre (similarité de texte, par exemple
+  `difflib` en Python) et les tags (indice de Jaccard) avec les post-mortems déjà publiés, puis
+  publie un **avertissement** avec les liens des récits proches.
+
 ## Sommaire
 
 - **Concept** : [voir ci-dessus](#concept)
 - **Maquette** : [captures et sources Stitch](#maquette)
 - **Contribuer** : [parcours avec et sans Git, GitOps commands](#contribuer)
-- **Modération** : *à venir*
+- **Modération** : [10 options par priorité décroissante](#modération-des-contributions)
 - **Skills** : *à venir*
 
 ## Crédits
