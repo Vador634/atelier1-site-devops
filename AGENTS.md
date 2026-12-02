@@ -25,7 +25,7 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
 |---|---|---|---|
 | 1. Objectif | Concept de site communautaire statique, ouvert aux contributions | `README.md` | Fait : concept post-mortems rédigé dans le README |
 | 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | En cours : nom, concept et crédits dans le README, maquette à faire |
-| 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | À faire |
+| 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | En cours : modèle de post-mortem défini (archetype) |
 | 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | À faire |
 | 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | À faire |
 
@@ -56,6 +56,13 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
   (`archetypes/postmortems.md`) : un contributeur crée son fichier avec
   `hugo new postmortems/mon-incident.md`. Utilise un thème existant plutôt que d'écrire
   des gabarits HTML.
+  - **Modèle de post-mortem** (02/12/2026) : fourni par l'archetype `archetypes/postmortems.md`
+  (`hugo new postmortems/mon-incident.md`). Front matter obligatoire : `title`, `date`,
+  `draft`, `auteur` (prénom + initiale), `gravite` (`mineure`, `majeure` ou `critique`),
+  `duree_incident`, `technologies` et `tags`. Sections obligatoires, dans cet ordre :
+  Contexte, Chronologie, Impact, Cause racine, Correctifs, Leçons apprises. Le contenu doit
+  être anonymisé (aucun nom de client, IP, secret ni donnée interne) et rédigé sans
+  chercher de coupable (blameless).
 
 ## Décisions ouvertes
 
