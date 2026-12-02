@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Un terraform apply a supprimé notre base de prod — OpsCafé</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB77D',
+        'on-primary': '#4D2600',
+        'primary-container': '#E08E45',
+        'on-primary-container': '#2F1500',
+        'secondary': '#E8BF95',
+        'on-secondary': '#442B0D',
+        'secondary-container': '#3B2E23',
+        'on-secondary-container': '#E8BF95',
+        'tertiary': '#64D5EE',
+        'on-tertiary': '#00363F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FFB77D',
+        'on-warning': '#4D2600',
+        'warning-container': '#5E3200',
+        'on-warning-container': '#FFDCC3',
+        'success': '#9CD6A7',
+        'on-success': '#003919',
+        'success-container': '#1E462A',
+        'on-success-container': '#C8F5D0',
+        'background': '#19120D',
+        'on-background': '#EFDFD7',
+        'surface': '#19120D',
+        'surface-dim': '#140D08',
+        'surface-bright': '#413732',
+        'surface-container-lowest': '#140D08',
+        'surface-container-low': '#221A15',
+        'surface-container': '#261E19',
+        'surface-container-high': '#312823',
+        'surface-container-highest': '#3C332D',
+        'on-surface': '#EFDFD7',
+        'surface-variant': '#534438',
+        'on-surface-variant': '#D9C2B3',
+        'outline': '#A18D7F',
+        'outline-variant': '#4F453F',
+        'inverse-surface': '#EFDFD7',
+        'inverse-on-surface': '#382F29',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- En-tête partagé -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="accueil.html" class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <path d="M5 10H19V17C19 20.866 15.866 24 12 24C8.13401 24 5 20.866 5 17V10Z" stroke="#FFB77D" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M19 12H21.5C22.8807 12 24 13.1193 24 14.5C24 15.8807 22.8807 17 21.5 17H19" stroke="#FFB77D" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M4 25H20" stroke="#A18D7F" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M13.5 3L10.5 8H13.5L11.5 12" stroke="#E08E45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-tight">OpsCafé</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="flex items-center gap-gutter-lg">
+          <a href="accueil.html" aria-current="page" class="text-label-lg font-label text-primary border-b-2 border-primary py-5 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Post-mortems</span>
+          </a>
+          <a href="contribuer.html" class="text-label-lg font-label text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contribuer</span>
+          </a>
+          <a href="accueil.html#a-propos" class="text-label-lg font-label text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">À propos</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Bandeau discret blameless -->
+    <div class="bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-2.5 flex items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">coffee</span>
+          <span>Post-mortem blameless : des causes, pas des coupables</span>
+        </p>
+        <a href="accueil.html" class="inline-flex items-center gap-1 text-label-md font-label text-primary hover:underline">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Tous les post-mortems</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Contenu principal : article au centre + métadonnées à droite -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-gutter-xl items-start">
+
+        <!-- Colonne principale : récit du post-mortem -->
+        <article class="flex flex-col gap-gutter-xl max-w-prose">
+          <header class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Un terraform apply a supprimé notre base de prod
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Comment le renommage d&#39;un identifiant de module RDS a provoqué la destruction et la recréation de notre base PostgreSQL principale pendant 3 h 20, et les garde-fous mis en place depuis.
+            </p>
+          </header>
+
+          <!-- Contexte -->
+          <section class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Contexte</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              L&#39;équipe plateforme maintenait l&#39;infrastructure AWS via un dépôt Terraform unique contenant un état distant partagé. Ce vendredi matin, une pull request de nettoyage visait à harmoniser le nommage des modules RDS entre <code class="font-mono text-mono-sm text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded">staging</code> et <code class="font-mono text-mono-sm text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded">production</code> sans modifier le schéma ni les données.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              La base PostgreSQL hébergeait 420 Go de données transactionnelles avec sauvegardes automatiques quotidiennes et journaux WAL archivés toutes les 5 minutes sur S3.
+            </p>
+          </section>
+
+          <!-- Chronologie (frise verticale horodatée) -->
+          <section class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Chronologie</h2>
+            <ol class="flex flex-col gap-gutter-md border-l border-outline-variant pl-gutter-lg ml-2">
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary border-2 border-surface"></span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">09:14 UTC — Déclenchement</time>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Exécution de <code class="font-mono text-mono-sm text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded">terraform apply</code> après fusion de la PR de refactorisation. Le plan affichait 18 changements ; la ligne <code class="font-mono text-mono-sm text-error">-/+ destroy and then create replacement</code> sur l&#39;instance RDS passe inaperçue.
+                </p>
+              </li>
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-error border-2 border-surface"></span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error tabular-nums">09:16 UTC — Détection</time>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Les sondes HTTP et l&#39;API client passent en erreur 503. L&#39;alerte PagerDuty SEV1 sonne sur le canal d&#39;astreinte : perte totale de connectivité PostgreSQL.
+                </p>
+              </li>
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-outline border-2 border-surface"></span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">09:28 UTC — Diagnostic &amp; bascule en maintenance</time>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  La console AWS confirme que l&#39;instance d&#39;origine est en cours de suppression (<code class="font-mono text-mono-sm text-on-surface">deleting</code>) et qu&#39;une instance vierge vient d&#39;être créée. Le trafic entrant est redirigé vers la page de maintenance.
+                </p>
+              </li>
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-outline border-2 border-surface"></span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">10:05 UTC — Restauration Point-in-Time (PITR)</time>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Lancement d&#39;une restauration PITR à <code class="font-mono text-mono-sm text-on-surface">09:13 UTC</code> à partir du dernier snapshot nocturne et des archives WAL. Le transfert des 420 Go prend 1 h 50.
+                </p>
+              </li>
+              <li class="relative flex flex-col gap-1">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-success border-2 border-surface"></span>
+                <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">12:36 UTC — Résolution complète</time>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Vérification de l&#39;intégrité des tables, réimport de l&#39;état Terraform, réouverture du trafic et retour à la normale sans perte de données confirmée.
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Cause racine -->
+          <section class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cause racine</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Deux facteurs se sont combinés : l&#39;absence de bloc <code class="font-mono text-mono-sm text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded">lifecycle { prevent_destroy = true }</code> sur la ressource <code class="font-mono text-mono-sm text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded">aws_db_instance</code> et l&#39;absence de règle <code class="font-mono text-mono-sm text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded">moved {}</code> lors du renommage du module.
+            </p>
+            <pre class="p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant overflow-x-auto"><code data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface"># Avant : aucun verrouillage ni bloc moved
+module &#34;rds_main&#34; { # renommé depuis module &#34;postgres_prod&#34;
+  source     = &#34;./modules/rds&#34;
+  identifier = &#34;opscafe-prod-pg&#34;
+}</code></pre>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              De plus, <code class="font-mono text-mono-sm text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded">deletion_protection = false</code> était resté actif sur l&#39;instance AWS depuis sa création initiale.
+            </p>
+          </section>
+
+          <!-- Correctifs (à chaud / à froid) -->
+          <section class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Correctifs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">À chaud</h3>
+                <ul class="flex flex-col gap-gutter-sm text-body-sm font-body text-on-surface-variant list-disc pl-4">
+                  <li data-design-text-token="body-sm">Activation immédiate de <code class="font-mono text-mono-sm text-on-surface">deletion_protection = true</code> sur toutes les bases RDS de prod.</li>
+                  <li data-design-text-token="body-sm">Gel des exécutions <code class="font-mono text-mono-sm text-on-surface">terraform apply</code> manuelles pendant 48 h.</li>
+                  <li data-design-text-token="body-sm">Restauration PITR et resynchronisation du state Terraform via <code class="font-mono text-mono-sm text-on-surface">terraform import</code>.</li>
+                </ul>
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">À froid</h3>
+                <ul class="flex flex-col gap-gutter-sm text-body-sm font-body text-on-surface-variant list-disc pl-4">
+                  <li data-design-text-token="body-sm">Ajout obligatoire de <code class="font-mono text-mono-sm text-on-surface">prevent_destroy = true</code> vérifié par OPA/Conftest en CI.</li>
+                  <li data-design-text-token="body-sm">Blocage automatique des PR dont le plan contient un <code class="font-mono text-mono-sm text-on-surface">destroy</code> sur une ressource stateful sans label dédié.</li>
+                  <li data-design-text-token="body-sm">Séparation des états Terraform par couche (réseau, données, applicatif).</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Leçons apprises (liste mise en valeur) -->
+          <section class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-primary-container">
+            <div class="flex items-center gap-gutter-sm text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Leçons apprises</h2>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm text-body-md font-body text-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary mt-1 shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md"><strong>Un plan Terraform long finit toujours par être lu trop vite :</strong> automatiser la détection des actions destructives dans la CI plutôt que compter sur la relecture humaine.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary mt-1 shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md"><strong>Doubler la protection côté cloud et côté IaC :</strong> <code class="font-mono text-mono-sm text-on-surface">prevent_destroy</code> protège contre Terraform, <code class="font-mono text-mono-sm text-on-surface">deletion_protection</code> protège contre l&#39;API AWS.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-primary mt-1 shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md"><strong>Tester le PITR régulièrement :</strong> notre exercice trimestriel de restauration a permis de lancer la procédure en moins de 10 minutes sans improviser.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Action en bas d'article -->
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="contribuer.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label hover:bg-surface-bright hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg" class="text-label-lg font-label">Proposer une correction sur GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Encadré de métadonnées à droite -->
+        <aside class="lg:sticky lg:top-8">
+          <!-- COMPONENT: card-elevated -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-lg p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Fiche d&#39;incident</h2>
+              <!-- COMPONENT: badge-error -->
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-mono">
+                <span data-design-text-token="mono-sm" class="text-mono-sm font-mono tabular-nums">SEV1</span>
+              </span>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Durée</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">3 h 20</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Date</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">14 novembre 2026</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Auteur</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Camille L. (SRE)</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Technologies</dt>
+                <dd class="flex flex-wrap gap-gutter-xs">
+                  <!-- COMPONENT: chip-action -->
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm font-mono">Terraform</span>
+                  </span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm font-mono">PostgreSQL</span>
+                  </span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant">
+                    <span data-design-text-token="mono-sm" class="text-mono-sm font-mono">AWS</span>
+                  </span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Pied de page partagé -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">code</span>
+          <span data-design-text-token="body-sm">Contenu ajouté par pull request sur GitHub</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg text-body-sm font-body text-outline">
+          <a href="contribuer.html" class="hover:text-on-surface transition-colors duration-state-change ease-state-change">Modèle de post-mortem</a>
+          <span data-design-text-token="body-sm">OpsCafé · Site statique communautaire</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribuer — Raconte ton incident — OpsCafé</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB77D',
+        'on-primary': '#4D2600',
+        'primary-container': '#E08E45',
+        'on-primary-container': '#2F1500',
+        'secondary': '#E8BF95',
+        'on-secondary': '#442B0D',
+        'secondary-container': '#3B2E23',
+        'on-secondary-container': '#E8BF95',
+        'tertiary': '#64D5EE',
+        'on-tertiary': '#00363F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FFB77D',
+        'on-warning': '#4D2600',
+        'warning-container': '#5E3200',
+        'on-warning-container': '#FFDCC3',
+        'success': '#9CD6A7',
+        'on-success': '#003919',
+        'success-container': '#1E462A',
+        'on-success-container': '#C8F5D0',
+        'background': '#19120D',
+        'on-background': '#EFDFD7',
+        'surface': '#19120D',
+        'surface-dim': '#140D08',
+        'surface-bright': '#413732',
+        'surface-container-lowest': '#140D08',
+        'surface-container-low': '#221A15',
+        'surface-container': '#261E19',
+        'surface-container-high': '#312823',
+        'surface-container-highest': '#3C332D',
+        'on-surface': '#EFDFD7',
+        'surface-variant': '#534438',
+        'on-surface-variant': '#D9C2B3',
+        'outline': '#A18D7F',
+        'outline-variant': '#4F453F',
+        'inverse-surface': '#EFDFD7',
+        'inverse-on-surface': '#382F29',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- En-tête partagé -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="accueil.html" class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <path d="M5 10H19V17C19 20.866 15.866 24 12 24C8.13401 24 5 20.866 5 17V10Z" stroke="#FFB77D" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M19 12H21.5C22.8807 12 24 13.1193 24 14.5C24 15.8807 22.8807 17 21.5 17H19" stroke="#FFB77D" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M4 25H20" stroke="#A18D7F" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M13.5 3L10.5 8H13.5L11.5 12" stroke="#E08E45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-tight">OpsCafé</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="flex items-center gap-gutter-lg">
+          <a href="accueil.html" class="text-label-lg font-label text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Post-mortems</span>
+          </a>
+          <a href="contribuer.html" aria-current="page" class="text-label-lg font-label text-primary border-b-2 border-primary py-5 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contribuer</span>
+          </a>
+          <a href="accueil.html#a-propos" class="text-label-lg font-label text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">À propos</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- En-tête de page -->
+      <section class="flex flex-col gap-gutter-md max-w-3xl">
+        <div class="inline-flex items-center gap-gutter-xs text-mono-sm font-mono text-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="mono-sm">workflow git · hugo · github</span>
+        </div>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+          Raconte ton incident
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          Chaque incident partagé évite à une autre équipe de tomber dans le même piège. Les récits sont rédigés en Markdown et publiés automatiquement après relecture communautaire.
+        </p>
+      </section>
+
+      <!-- Parcours en 5 étapes illustrées horizontalement -->
+      <section aria-label="Parcours de contribution en 5 étapes" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Le parcours en 5 étapes</h2>
+        <ol class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md items-stretch">
+          <li class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fork_right</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">1 / 5</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Fork du dépôt</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Crée une copie du dépôt OpsCafé sur ton compte GitHub.</p>
+          </li>
+
+          <li class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">2 / 5</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Créer le post-mortem avec le modèle</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Génère le fichier pré-rempli avec la commande Hugo ci-dessous.</p>
+          </li>
+
+          <li class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">merge</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">3 / 5</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ouvrir une pull request</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pousse ta branche et soumets ton récit pour relecture.</p>
+          </li>
+
+          <li class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">4 / 5</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Vérification automatique et relecture</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">La CI contrôle les secrets et le format ; un mainteneur relit le fond.</p>
+          </li>
+
+          <li class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">5 / 5</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Publication automatique</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dès le merge, Hugo déploie ton post-mortem sur le site.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Règles d'or + Commande et boutons -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- Encadré Règles d'or -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant h-full">
+          <header class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">verified_user</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Règles d&#39;or</h2>
+          </header>
+
+          <ul class="flex flex-col gap-gutter-md">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">visibility_off</span>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Anonymiser</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aucun nom de client, aucune adresse IP publique, aucun nom de domaine interne ni aucun secret ou jeton d&#39;API.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">checklist</span>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Suivre le modèle</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Conserver les sections Contexte, Chronologie, Cause racine, Correctifs (à chaud / à froid) et Leçons apprises.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">handshake</span>
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Esprit blameless</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">On analyse les systèmes, les processus et les garde-fous manquants : jamais de noms propres ni de jugement sur les personnes.</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Bloc de code + Actions -->
+        <div class="flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Démarrer en ligne de commande</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Depuis la racine de ton fork local, crée un nouveau fichier de post-mortem avec la structure prête à remplir :
+            </p>
+
+            <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant">
+              <code id="hugo-cmd" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary select-all">hugo new postmortems/mon-incident.md</code>
+              <!-- COMPONENT: button-icon -->
+              <button id="copy-cmd-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copier la commande" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+            <p id="copy-feedback" class="text-mono-sm font-mono text-success hidden" data-design-text-token="mono-sm">Commande copiée dans le presse-papiers.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-outline-variant">
+            <!-- COMPONENT: button-primary -->
+            <a href="https://github.com/Vador634/atelier1-site-devops/pulls" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary-container text-on-primary-container font-label hover:bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="text-label-lg font-label">Ouvrir une pull request</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="https://github.com/Vador634/atelier1-site-devops/issues/new" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label hover:bg-surface-bright hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="text-label-lg font-label">Je ne connais pas Git : proposer via une issue</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Pied de page partagé -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">code</span>
+          <span data-design-text-token="body-sm">Contenu ajouté par pull request sur GitHub</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg text-body-sm font-body text-outline">
+          <a href="contribuer.html" class="hover:text-on-surface transition-colors duration-state-change ease-state-change">Modèle de post-mortem</a>
+          <span data-design-text-token="body-sm">OpsCafé · Site statique communautaire</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('copy-cmd-btn');
+      const cmd = document.getElementById('hugo-cmd');
+      const feedback = document.getElementById('copy-feedback');
+      if (btn && cmd) {
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd.textContent.trim()).catch(function () {});
+          }
+          if (feedback) {
+            feedback.classList.remove('hidden');
+            setTimeout(function () {
+              feedback.classList.add('hidden');
+            }, 2500);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
