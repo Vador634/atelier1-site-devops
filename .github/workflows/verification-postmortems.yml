@@ -1,0 +1,71 @@
+# Première ligne de modération : chaque pull request qui touche aux post-mortems
+# est vérifiée automatiquement avant la relecture humaine.
+name: Vérification des post-mortems
+
+on:
+  pull_request:
+    paths:
+      - "content/postmortems/**"
+      - "archetypes/**"
+      - "hugo.toml"
+      - ".github/scripts/verifier-postmortems.py"
+      - ".github/workflows/verification-postmortems.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  modele:
+    name: Respect du modèle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Vérifier métadonnées, sections, IP et e-mails
+        run: python .github/scripts/verifier-postmortems.py content/postmortems
+
+  secrets:
+    name: Absence de secrets
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer gitleaks
+        run: |
+          wget -qO- "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar -xz -C "${{ runner.temp }}" gitleaks
+
+      - name: Chercher des secrets dans les post-mortems
+        run: |
+          "${{ runner.temp }}/gitleaks" dir content/postmortems \
+            --redact --no-banner --verbose \
+            || { echo "::error::gitleaks a détecté un secret (token, clé, mot de passe…). Retire-le du post-mortem."; exit 1; }
+
+  build:
+    name: Construction du site
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.171.0
+    steps:
+      - name: Installer Hugo
+        run: |
+          wget -qO "${{ runner.temp }}/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Construire le site
+        run: hugo build --minify
