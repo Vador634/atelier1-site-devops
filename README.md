@@ -2,6 +2,8 @@
 
 > *Les incidents de prod se racontent autour d'un café.*
 
+**Site en ligne : <https://vador634.github.io/atelier1-site-devops/>**
+
 Site communautaire statique de retours d'expérience DevOps, alimenté par les contributions de sa communauté via Git.
 
 ## Contexte
