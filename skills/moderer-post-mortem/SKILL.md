@@ -17,6 +17,7 @@ blameless et la qualité du fond.
 
 - `grille-de-relecture.md` : points bloquants, note sur 100, règle de décision et fiche à remplir.
 - `modeles-de-reponse.md` : commentaires « Accepté », « À corriger », « Refusé » et « Donnée sensible détectée ».
+- `exemple-de-moderation.md` : deux relectures complètes (un post-mortem accepté, un contre-exemple à corriger), comme référence de ton et de niveau d'exigence.
 - `../rediger-post-mortem/checklist-anonymisation.md` : ce qui doit être retiré ou remplacé.
 - `../rediger-post-mortem/modele-post-mortem.md` : le modèle attendu (front matter et 6 sections).
 
