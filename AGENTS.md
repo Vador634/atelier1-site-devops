@@ -27,7 +27,7 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
 | 2. Dépôt | Nom du site, concept, crédits (prénom + initiale), maquette | `README.md`, `docs/` | Fait : nom, concept, crédits et maquette (`docs/maquette/`) |
 | 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | Fait : processus avec et sans Git, GitOps commands documentées, premier post-mortem d'exemple |
 | 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | Fait : 10 options classées dans le README (`docs/verification-automatique.md` pour le détail de la CI) |
-| 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | À faire |
+| 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | Fait : `rediger-post-mortem` (contribution) et `moderer-post-mortem` (modération), avec leurs annexes |
 
 ## Décisions prises
 
