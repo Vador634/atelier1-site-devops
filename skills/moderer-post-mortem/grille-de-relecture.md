@@ -47,8 +47,13 @@ phrase. C'est cette liste qui sera reprise dans le commentaire à l'auteur.
 Vérifie que la `gravite` déclarée correspond à l'impact décrit :
 
 - `mineure` : gêne limitée, contournement possible, peu d'utilisateurs touchés ;
-- `majeure` : service principal dégradé ou indisponible pour une partie importante des utilisateurs ;
-- `critique` : indisponibilité totale, perte ou exposition de données, impact financier ou légal.
+- `majeure` : service principal dégradé ou indisponible pour une partie importante des
+  utilisateurs, pendant une durée limitée ;
+- `critique` : indisponibilité totale **et prolongée**, perte ou exposition de données, ou
+  impact financier ou légal **important**.
+
+Presque toutes les pannes ont un coût : quelques commandes perdues pendant une indisponibilité
+courte relèvent de `majeure`, pas de `critique`.
 
 Une gravité mal choisie fait perdre des points en « Cohérence et clarté », sans être bloquante.
 
@@ -60,6 +65,15 @@ Une gravité mal choisie fait perdre des points en « Cohérence et clarté », 
 | Aucun point bloquant et note entre **40 et 69** | **À corriger** | « À corriger » |
 | Point bloquant B1, B2 ou B3 | **À corriger** | « À corriger », ou « Donnée sensible détectée » pour un secret |
 | Note **< 40**, ou point bloquant B4 ou B5 | **Refusé** | « Refusé » |
+
+Quand plusieurs lignes s'appliquent, suis cet **ordre** :
+
+1. **Secret détecté** : publie d'abord le modèle « Donnée sensible détectée », quelle que soit
+   la suite. La révocation du secret ne peut pas attendre la relecture.
+2. **B4 ou B5** : refusé.
+3. **Note < 40** : refusé, en invitant l'auteur à retravailler son texte et à le reproposer.
+4. **B1, B2 ou B3** : à corriger.
+5. **Sinon** : selon la note (≥ 70 accepté, 40 à 69 à corriger).
 
 La décision proposée reste un **avis** : c'est un modérateur humain qui approuve, demande des
 modifications ou ferme la pull request.
