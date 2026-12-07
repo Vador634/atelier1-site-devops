@@ -32,7 +32,7 @@ tags: ["mot-cle1", "mot-cle2"]
 | `draft` | `false` quand le post-mortem est prêt à être publié |
 | `auteur` | Prénom + initiale du nom, par exemple « Rawad Z. » (la valeur « Prénom I. » est refusée) |
 | `gravite` | `mineure`, `majeure` ou `critique` |
-| `duree_incident` | De la détection à la résolution, par exemple `45min` ou `3h` |
+| `duree_incident` | De la détection de l'incident à sa résolution complète, service rétabli, par exemple `30min`, `45min` ou `3h` |
 | `technologies` | Liste des outils concernés |
 | `tags` | Mots-clés libres |
 
