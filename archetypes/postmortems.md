@@ -19,7 +19,7 @@ Blameless : décris les faits et les causes, jamais des responsables.
 CHAMPS DU FRONT MATTER :
 - auteur : prénom + initiale du nom (ex. « Rawad Z. »)
 - gravite : mineure, majeure ou critique
-- duree_incident : de la détection à la résolution (ex. 45min, 3h)
+- duree_incident : de la détection de l'incident à sa résolution complète, service rétabli (ex. 30min, 45min, 3h)
 - technologies : liste des outils concernés (ex. ["kubernetes", "postgresql"])
 - tags : mots-clés libres
 - draft : passe à false quand le post-mortem est prêt à être publié
