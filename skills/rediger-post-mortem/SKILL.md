@@ -17,9 +17,9 @@ Lis-les avant de rédiger.
 
 ## Procédure
 
-1. **Recueille les faits.** Demande au contributeur : le contexte, le déroulé avec les heures, l'impact, la cause, ce qui a été fait pour rétablir le service et pour éviter la récidive, ce que l'équipe retient. Ne comble jamais un manque par une invention : pose la question.
+1. **Recueille les faits.** Demande au contributeur : le contexte, le déroulé avec les heures (détection, et résolution complète : ces deux heures bornent `duree_incident`), l'impact, la cause, ce qui a été fait pour rétablir le service et pour éviter la récidive, ce que l'équipe retient. Ne comble jamais un manque par une invention : pose la question.
 2. **Anonymise dès la collecte.** Si le contributeur donne un nom de client, une IP, un domaine interne, un secret ou un prénom de collègue, remplace-le immédiatement selon `checklist-anonymisation.md`. Ne le recopie jamais dans ta réponse.
-3. **Rédige le brouillon.** Suis `modele-post-mortem.md` : le front matter complet, puis les 6 sections dans l'ordre (Contexte, Chronologie, Impact, Cause racine, Correctifs, Leçons apprises). Reste factuel, au passé, en français, environ une page.
+3. **Rédige le brouillon.** Suis `modele-post-mortem.md` : le front matter complet, puis les 6 sections dans l'ordre (Contexte, Chronologie, Impact, Cause racine, Correctifs, Leçons apprises). Reste factuel, au passé, en français, environ une page. Dans la Chronologie, marque explicitement l'heure de détection et l'heure de résolution complète. Si l'incident est fictif ou reconstitué, dis-le dans une courte note en début de texte, sous le front matter. Garde les `technologies` cohérentes avec le texte.
 4. **Choisis la gravité et la durée avec le contributeur.** `gravite` vaut `mineure`, `majeure` ou `critique`. `duree_incident` va de la détection de l'incident à sa résolution complète, service rétabli (par exemple `30min`, `45min` ou `3h`), et non du début de l'impact. Laisse `draft: false` seulement quand le texte est prêt.
 5. **Relève le ton.** Reformule tout ce qui désigne un coupable en cause liée au processus ou à l'outil (esprit blameless).
 6. **Fais remanier par le contributeur.** Le texte généré est un point de départ : le contributeur vérifie chaque fait, corrige et réécrit le titre. Indique-lui les points à relire.
