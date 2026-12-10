@@ -174,7 +174,7 @@ Les options sont classées **par priorité décroissante** :
 |---|---|---|
 | 1 | [Vérification automatique du modèle](#1-vérification-automatique-du-modèle) | ✅ En place |
 | 2 | [Détection des données sensibles](#2-détection-des-données-sensibles) | ✅ En place, à étendre |
-| 3 | [Protection de la branche `main`](#3-protection-de-la-branche-main) | ⚠️ Partielle |
+| 3 | [Protection de la branche `main`](#3-protection-de-la-branche-main) | ✅ En place |
 | 4 | [Check-lists dans les modèles de PR et d'issue](#4-check-lists-dans-les-modèles-de-pr-et-dissue) | ✅ En place |
 | 5 | [Étiquetage automatique](#5-étiquetage-automatique) | À faire |
 | 6 | [Pré-relecture assistée par IA](#6-pré-relecture-assistée-par-ia) | À faire |
@@ -217,17 +217,17 @@ Les options sont classées **par priorité décroissante** :
 - **Valeur** : comme chaque merge publie automatiquement le site, c'est le **verrou** qui
   garantit qu'aucun contenu n'est mis en ligne sans relecture humaine. Sans lui, les options 1
   et 2 ne sont que des alertes qu'on peut ignorer.
-- **Faisabilité** : ⚠️ partielle. Le fichier `.github/CODEOWNERS` demande déjà automatiquement
-  une relecture. Il reste à activer, dans *Settings > Rules > Rulesets* (droits administrateur,
-  quelques minutes) :
-  - pull request obligatoire, avec au moins **une approbation** ;
-  - réussite obligatoire des jobs « Respect du modèle », « Absence de secrets » et
-    « Construction du site » ;
-  - annulation des approbations quand de nouveaux commits sont poussés ;
-  - interdiction des force-push.
+- **Faisabilité** : ✅ en place. Un *ruleset* GitHub « Protection de main »
+  (*Settings > Rules > Rulesets*) impose sur `main` :
+  - une pull request obligatoire, avec au moins **une approbation** ;
+  - la réussite des jobs « Respect du modèle », « Absence de secrets » et
+    « Construction du site » (la vérification se lance donc sur **toutes** les PR) ;
+  - l'annulation des approbations quand de nouveaux commits sont poussés ;
+  - l'interdiction des force-push et de la suppression de la branche.
 
-  Pour qu'un membre ne soit pas seul à pouvoir approuver, CODEOWNERS doit lister plusieurs
-  relecteurs.
+  `.github/CODEOWNERS` liste les trois membres de l'équipe : chacun peut relire les PR des
+  autres. Seul le propriétaire du dépôt peut contourner l'approbation, et uniquement en
+  passant par une pull request (pour débloquer une urgence), jamais par un push direct.
 
 ### 4. Check-lists dans les modèles de PR et d'issue
 
