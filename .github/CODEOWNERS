@@ -1,3 +1,4 @@
-# Relecteur demandé automatiquement sur chaque pull request.
-# Une PR doit être approuvée par un relecteur avant d'être fusionnée.
-* @Vador634
+# Relecteurs demandés automatiquement sur chaque pull request.
+# Une PR doit être approuvée par un membre de l'équipe (autre que son auteur)
+# avant d'être fusionnée : la protection de main l'impose.
+* @Vador634 @salagreg @zrawad
