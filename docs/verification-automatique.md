@@ -8,8 +8,10 @@ Workflow : [`.github/workflows/verification-postmortems.yml`](../.github/workflo
 
 ## Quand se lance-t-elle ?
 
-Sur chaque pull request qui touche à `content/postmortems/`, aux archetypes, à `hugo.toml`
-ou à la vérification elle-même.
+Sur **chaque** pull request vers `main`, quels que soient les fichiers modifiés. Les trois jobs
+sont des vérifications **obligatoires** de la protection de `main` (voir l'option 3 de la
+section Modération du README) : s'ils ne se lançaient que sur certains chemins, une PR qui ne
+touche que le README attendrait indéfiniment des vérifications qui n'arrivent jamais.
 
 ## Ce qui est vérifié
 
