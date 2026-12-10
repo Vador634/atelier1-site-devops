@@ -316,13 +316,44 @@ Les options sont classées **par priorité décroissante** :
   `difflib` en Python) et les tags (indice de Jaccard) avec les post-mortems déjà publiés, puis
   publie un **avertissement** avec les liens des récits proches.
 
+## Skills
+
+Pour déléguer une partie du travail à un assistant IA (Claude Code, Copilot, Cursor…),
+OpsCafé fournit des **skills** dans le dossier [`skills/`](skills/). Un skill est un fichier
+`SKILL.md` qui décrit une procédure pas à pas, accompagné des documents dont l'IA a besoin
+pour l'appliquer. Il reprend les processus décrits plus haut : un skill pour la
+**contribution**, un skill pour la **modération**.
+
+| Skill | Pour qui | Ce qu'il fait | Documents joints |
+|---|---|---|---|
+| [`rediger-post-mortem`](skills/rediger-post-mortem/SKILL.md) | Contributeur | Recueille les faits, anonymise dès la collecte, rédige un brouillon conforme au modèle, vérifie en local puis prépare la pull request (ou l'issue « Proposer un incident ») | modèle de post-mortem, check-list d'anonymisation, exemple rempli |
+| [`moderer-post-mortem`](skills/moderer-post-mortem/SKILL.md) | Modérateur | Relit une PR ou une issue, repère les points bloquants, note la contribution sur 100 et rédige la réponse à l'auteur | grille de relecture, modèles de réponse, deux exemples de modération commentés |
+
+### Utiliser un skill
+
+1. Cloner le dépôt (voir [Contribuer](#contribuer)).
+2. Donner le `SKILL.md` à son assistant IA : la plupart des outils le chargent depuis un
+   dossier de skills, sinon il suffit de lui demander de lire le fichier.
+3. Lui décrire la tâche, par exemple *« aide-moi à raconter la panne de notre base de
+   données »* ou *« relis la pull request n°42 »*.
+
+### Garde-fous
+
+- **L'humain reste responsable.** Le contributeur relit et remanie le texte généré ; le
+  modérateur prend seul la décision d'approuver et de fusionner. L'avis de l'IA est
+  **consultatif**.
+- **Les règles du site s'appliquent à l'IA** : anonymisation, esprit blameless, aucune
+  invention de faits.
+- Les skills sont maintenus comme le reste du site : toute amélioration passe par une
+  pull request, vérifiée par la CI.
+
 ## Sommaire
 
 - **Concept** : [voir ci-dessus](#concept)
 - **Maquette** : [captures et sources Stitch](#maquette)
 - **Contribuer** : [parcours avec et sans Git, GitOps commands](#contribuer)
 - **Modération** : [10 options par priorité décroissante](#modération-des-contributions)
-- **Skills** : *à venir*
+- **Skills** : [contribution et modération assistées par IA](#skills)
 
 ## Crédits
 
