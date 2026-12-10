@@ -1,16 +1,11 @@
-# Première ligne de modération : chaque pull request qui touche aux post-mortems
-# est vérifiée automatiquement avant la relecture humaine.
+# Première ligne de modération : chaque pull request est vérifiée automatiquement
+# avant la relecture humaine. Elle se lance sur toutes les PR (sans filtre de chemins)
+# car ses trois jobs sont obligatoires pour fusionner sur main : un job jamais lancé
+# bloquerait la PR indéfiniment.
 name: Vérification des post-mortems
 
 on:
   pull_request:
-    paths:
-      - "content/postmortems/**"
-      - "archetypes/**"
-      - "skills/**"
-      - "hugo.toml"
-      - ".github/scripts/verifier-postmortems.py"
-      - ".github/workflows/verification-postmortems.yml"
 
 permissions:
   contents: read
