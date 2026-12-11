@@ -1,0 +1,47 @@
+# Étiquetage automatique des pull requests (option 5 de la modération).
+#
+# Sécurité : l'événement pull_request_target donne un jeton en écriture, même pour les PR
+# venant d'un fork. Ce workflow ne checkout donc QUE la branche de base (main) et ne lance
+# jamais le code de la PR : les post-mortems de la PR sont lus comme du texte via l'API GitHub.
+name: Étiquetage des pull requests
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  etiqueter:
+    name: Étiqueter la pull request
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout de la branche de base uniquement (comportement par défaut de pull_request_target).
+      - uses: actions/checkout@v4
+
+      - name: Créer les labels de type
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create nouveau-post-mortem --color 0e8a16 --description "Ajoute ou modifie un post-mortem" --force
+          gh label create site --color 1d76db --description "Modifie le site Hugo (gabarits, config)" --force
+          gh label create skills --color 5319e7 --description "Modifie les skills IA" --force
+          gh label create ci --color fbca04 --description "Modifie la CI ou les scripts" --force
+
+      - name: Labels de type (selon les fichiers modifiés)
+        uses: actions/labeler@v5
+        with:
+          configuration-path: .github/labeler.yml
+          sync-labels: true
+
+      - name: Labels de gravité et de technologie (selon le front matter)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 .github/scripts/etiqueter-pr.py
