@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://vador634.github.io/atelier1-site-devops/sitemap.xml

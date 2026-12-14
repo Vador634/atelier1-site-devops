@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>OpsCafé</title><link>https://vador634.github.io/atelier1-site-devops/</link><description>Recent content on OpsCafé</description><generator>Hugo</generator><language>fr-FR</language><lastBuildDate>Wed, 02 Dec 2026 15:50:00 +0100</lastBuildDate><atom:link href="https://vador634.github.io/atelier1-site-devops/index.xml" rel="self" type="application/rss+xml"/><item><title>Saturation disque sur le serveur de logs</title><link>https://vador634.github.io/atelier1-site-devops/postmortems/panne-disque-serveur-logs/</link><pubDate>Wed, 02 Dec 2026 15:50:00 +0100</pubDate><guid>https://vador634.github.io/atelier1-site-devops/postmortems/panne-disque-serveur-logs/</guid><description>&lt;h2 id="contexte"&gt;Contexte&lt;/h2&gt;
+&lt;p&gt;Le serveur de logs centralise les journaux d&amp;rsquo;une trentaine de services applicatifs d&amp;rsquo;une PME. Il repose sur une stack Elasticsearch avec un seul volume de 500 Go, supervisé par Grafana. Quelques jours plus tôt, une nouvelle application avait été déployée en mode &lt;code&gt;debug&lt;/code&gt; pour une phase de recette, sans que la volumétrie attendue soit réévaluée.&lt;/p&gt;
+&lt;h2 id="chronologie"&gt;Chronologie&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;08:40 : le volume dépasse 90 % d&amp;rsquo;occupation, sans alerte car le seuil configuré est à 95 %.&lt;/li&gt;
+&lt;li&gt;09:05 : Elasticsearch passe les index en lecture seule (seuil « flood stage » atteint).&lt;/li&gt;
+&lt;li&gt;09:12 : les équipes applicatives signalent que les journaux n&amp;rsquo;arrivent plus dans l&amp;rsquo;outil de recherche.&lt;/li&gt;
+&lt;li&gt;09:20 : l&amp;rsquo;astreinte confirme la saturation du disque et identifie l&amp;rsquo;application en mode &lt;code&gt;debug&lt;/code&gt; comme source principale.&lt;/li&gt;
+&lt;li&gt;09:45 : passage de l&amp;rsquo;application en niveau &lt;code&gt;info&lt;/code&gt; et suppression des plus anciens index de recette.&lt;/li&gt;
+&lt;li&gt;10:30 : de l&amp;rsquo;espace est libéré, le blocage en lecture seule est levé manuellement.&lt;/li&gt;
+&lt;li&gt;11:50 : l&amp;rsquo;ingestion est rétablie et les journaux manquants sont rejoués depuis les tampons des agents.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="impact"&gt;Impact&lt;/h2&gt;
+&lt;p&gt;La recherche de journaux et les tableaux de bord ont été indisponibles ou incomplets pendant environ 3 heures. Aucun service applicatif n&amp;rsquo;a été interrompu. Une partie des journaux de la matinée a été rejouée, mais environ 20 minutes de données n&amp;rsquo;ont pas pu être récupérées.&lt;/p&gt;</description></item><item><title>Le certificat qui expirait un samedi</title><link>https://vador634.github.io/atelier1-site-devops/postmortems/certificat-tls-expire/</link><pubDate>Wed, 02 Dec 2026 15:00:00 +0100</pubDate><guid>https://vador634.github.io/atelier1-site-devops/postmortems/certificat-tls-expire/</guid><description>&lt;h2 id="contexte"&gt;Contexte&lt;/h2&gt;
+&lt;p&gt;Une PME de services en ligne héberge son application web derrière un reverse proxy nginx,
+sur une machine virtuelle unique. Le certificat TLS du domaine public est délivré par
+Let&amp;rsquo;s Encrypt et renouvelé automatiquement par certbot, lancé chaque nuit par une tâche cron.&lt;/p&gt;
+&lt;p&gt;Trois mois plus tôt, la machine virtuelle avait été recréée à partir d&amp;rsquo;une image plus récente,
+lors d&amp;rsquo;une migration chez un nouvel hébergeur. Le site fonctionnait normalement depuis.&lt;/p&gt;</description></item></channel></rss>
