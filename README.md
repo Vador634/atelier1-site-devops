@@ -123,9 +123,9 @@ ils clonent directement le dépôt principal et y poussent leur branche.
    commentaires d'aide, puis passer `draft: false`.
 6. **Anonymiser** : aucun nom de client, aucune IP, aucun secret ni donnée interne ;
    ton blameless.
-7. **Vérifier** le rendu en local avec `hugo server`, et le respect du modèle avec
-   `python .github/scripts/verifier-postmortems.py content/postmortems`
-   (le même contrôle que la CI).
+7. **Vérifier** le rendu en local et le respect du modèle : voir le guide
+   [Générer et tester le site en local](docs/generation-locale.md), ou lancer
+   `bash scripts/construire-site.sh` (même contrôle que la CI, puis construction du site).
 8. **Commiter** avec un message en français au format Conventional Commits, par exemple
    `feat: ajoute le post-mortem « panne de disque sur le cluster de logs »`.
 9. **Pousser** la branche vers son fork et **ouvrir une pull request** vers `main`.
@@ -352,6 +352,7 @@ pour l'appliquer. Il reprend les processus décrits plus haut : un skill pour la
 - **Concept** : [voir ci-dessus](#concept)
 - **Maquette** : [captures et sources Stitch](#maquette)
 - **Contribuer** : [parcours avec et sans Git, GitOps commands](#contribuer)
+- **Génération locale** : [construire et prévisualiser le site](docs/generation-locale.md)
 - **Modération** : [10 options par priorité décroissante](#modération-des-contributions)
 - **Skills** : [contribution et modération assistées par IA](#skills)
 
