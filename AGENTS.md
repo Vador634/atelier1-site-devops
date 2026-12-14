@@ -64,6 +64,11 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
   être anonymisé (aucun nom de client, IP, secret ni donnée interne) et rédigé sans
   chercher de coupable (blameless).
 
+- **Publication du site** (14/12/2026, atelier 2) : le workflow `deploiement.yml` construit
+  le site puis le place sur la branche dédiée **`gh-pages`**, sur laquelle GitHub Pages est
+  configuré (*Deploy from a branch*). Option B proposée dans l'issue #37, retenue sans
+  objection de l'équipe. Détails dans [`docs/pipeline.md`](docs/pipeline.md).
+
 ## Décisions ouvertes
 
 Ces points ne sont pas encore tranchés par l'équipe. **Ne les tranche pas toi-même** :
@@ -83,7 +88,8 @@ signale-les et demande à l'utilisateur si une tâche en dépend.
 │   └── workflows/     # CI : vérification des PR et déploiement GitHub Pages
 ├── archetypes/        # modèles Hugo (dont postmortems.md, le modèle de post-mortem)
 ├── themes/            # thème Hugo du site
-├── docs/              # documentation du projet (consignes, maquette, contribution, modération)
+├── docs/              # documentation du projet (consignes, maquette, pipeline, génération locale)
+├── scripts/           # scripts utilitaires (construction locale du site)
 ├── content/           # contenu publié sur le site
 │   └── postmortems/   # un fichier Markdown par post-mortem
 └── skills/            # un dossier par skill, nommé en kebab-case
