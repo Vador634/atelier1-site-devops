@@ -4,6 +4,9 @@
 
 **Site en ligne : <https://vador634.github.io/atelier1-site-devops/>**
 
+[![Déploiement GitHub Pages](https://github.com/Vador634/atelier1-site-devops/actions/workflows/deploiement.yml/badge.svg)](https://github.com/Vador634/atelier1-site-devops/actions/workflows/deploiement.yml)
+[![Vérification des post-mortems](https://github.com/Vador634/atelier1-site-devops/actions/workflows/verification-postmortems.yml/badge.svg)](https://github.com/Vador634/atelier1-site-devops/actions/workflows/verification-postmortems.yml)
+
 Site communautaire statique de retours d'expérience DevOps, alimenté par les contributions de sa communauté via Git.
 
 ## Contexte
@@ -70,9 +73,11 @@ qui accuse ou humilie quelqu'un est refusée, même si elle est techniquement ju
 ### Côté technique
 
 Le site est généré avec **Hugo** à partir des fichiers Markdown de `content/`
-et déployé automatiquement sur **GitHub Pages** à chaque merge sur `main`.
+et déployé automatiquement sur **GitHub Pages** à chaque merge sur `main` : GitHub Actions
+construit le site, le place sur la branche dédiée `gh-pages`, que GitHub Pages publie.
 Une vérification automatique (CI) contrôle chaque pull request : respect du modèle
-de post-mortem et absence de données sensibles visibles.
+de post-mortem et absence de données sensibles visibles. Le détail du pipeline est
+décrit dans [`docs/pipeline.md`](docs/pipeline.md).
 
 ## Maquette
 
