@@ -1,4 +1,5 @@
-# Construit le site Hugo et le publie sur GitHub Pages à chaque merge sur main.
+# Construit le site Hugo à chaque merge sur main, puis place le résultat sur la branche
+# dédiée gh-pages : c'est cette branche que GitHub Pages publie.
 name: Déploiement GitHub Pages
 
 on:
@@ -6,10 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Écriture nécessaire pour pousser le site construit sur la branche gh-pages.
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 # Un seul déploiement à la fois ; on laisse finir celui en cours.
 concurrency:
@@ -21,7 +21,8 @@ defaults:
     shell: bash
 
 jobs:
-  build:
+  publication:
+    name: Construction et publication
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.171.0
@@ -40,29 +41,15 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      - name: Configurer GitHub Pages
-        id: pages
-        uses: actions/configure-pages@v5
+      - name: Construire le site dans public/
+        run: hugo build --gc --minify
 
-      - name: Construire le site
-        run: |
-          hugo build \
-            --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
-
-      - name: Envoyer le site construit
-        uses: actions/upload-pages-artifact@v3
+      - name: Publier public/ sur la branche gh-pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: ./public
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Déployer sur GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          user_name: "github-actions[bot]"
+          user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          full_commit_message: "deploy: publie le site construit depuis ${{ github.sha }}"
