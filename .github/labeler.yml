@@ -1,0 +1,26 @@
+# Labels de type, posés selon les fichiers modifiés (action actions/labeler).
+# Les labels gravite:* et techno:* sont posés par .github/scripts/etiqueter-pr.py.
+
+nouveau-post-mortem:
+  - changed-files:
+      - any-glob-to-any-file: "content/postmortems/**"
+
+site:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "layouts/**"
+          - "archetypes/**"
+          - "assets/**"
+          - "static/**"
+          - "hugo.toml"
+          - "content/_index.md"
+
+skills:
+  - changed-files:
+      - any-glob-to-any-file: "skills/**"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+          - "scripts/**"
