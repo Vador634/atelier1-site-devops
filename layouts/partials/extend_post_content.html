@@ -1,0 +1,10 @@
+{{- /* Lien « Signaler ce post-mortem » en bas de chaque post-mortem.
+       Point d'extension du thème PaperMod : aucune modification du thème n'est nécessaire.
+       Il ouvre le formulaire d'issue « Signaler un post-mortem » avec l'adresse de la page. */ -}}
+{{- if eq .Section "postmortems" }}
+<p class="signalement">
+  <a href="https://github.com/Vador634/atelier1-site-devops/issues/new?template=signaler-un-post-mortem.yml&title={{ printf "[Signalement] %s" .Title | urlquery }}&post-mortem={{ .Permalink | urlquery }}"
+     rel="noopener">Signaler ce post-mortem</a>
+  <small>(donnée sensible oubliée, propos accusateur, erreur technique)</small>
+</p>
+{{- end }}

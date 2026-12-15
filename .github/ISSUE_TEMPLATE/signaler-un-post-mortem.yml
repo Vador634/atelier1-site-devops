@@ -1,0 +1,44 @@
+name: Signaler un post-mortem
+description: Signaler une donnée sensible oubliée, un propos accusateur ou une erreur dans un post-mortem déjà publié.
+title: "[Signalement] "
+labels: ["signalement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de votre vigilance. Un membre de l'équipe traitera ce signalement en priorité.
+
+        **Cette issue est publique.** Ne recopiez pas ici la donnée sensible (IP, secret, nom de client) :
+        indiquez seulement où la trouver dans le post-mortem.
+  - type: input
+    id: post-mortem
+    attributes:
+      label: Adresse du post-mortem concerné
+      placeholder: https://vador634.github.io/atelier1-site-devops/postmortems/...
+    validations:
+      required: true
+  - type: dropdown
+    id: motif
+    attributes:
+      label: Motif du signalement
+      options:
+        - Donnée sensible visible (IP, e-mail, secret, nom de client, donnée interne)
+        - Propos accusateur ou non blameless
+        - Erreur technique
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Détails
+      description: Où se trouve le problème (section, étape de la chronologie) et ce qui devrait changer.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Vérification
+      options:
+        - label: Je n'ai pas recopié de donnée sensible dans ce signalement.
+          required: true
