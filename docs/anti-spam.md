@@ -12,7 +12,8 @@ suivant demande une approbation manuelle avant de lancer les workflows de ces PR
 *Settings > Actions > General > Fork pull request workflows from outside collaborators*, puis
 **Require approval for first-time contributors** (ou **Require approval for all outside collaborators**).
 
-Ce réglage est réservé aux administrateurs du dépôt : il est à vérifier par Kilian.
+Ce réglage est réservé aux administrateurs du dépôt. Il est actif sur **Require approval for first-time
+contributors** (vérifié le 16/12/2026).
 
 ## 2. Fermeture des contributions inactives (workflow)
 
