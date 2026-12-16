@@ -1,0 +1,39 @@
+# Filtrage anti-spam (option 8 de la modération) : avertit puis ferme les pull requests
+# et issues sans activité. Les issues rattachées à un jalon (milestone) et les signalements
+# ne sont jamais fermés automatiquement.
+name: Contributions inactives
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  inactives:
+    name: Avertir puis fermer les contributions inactives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-stale: 30
+          days-before-close: 7
+          stale-pr-label: inactive
+          stale-issue-label: inactive
+          exempt-issue-labels: signalement
+          exempt-pr-labels: signalement
+          exempt-all-milestones: true
+          exempt-draft-pr: true
+          stale-pr-message: >
+            Cette pull request est inactive depuis 30 jours. Elle sera fermée dans 7 jours
+            sans nouvelle activité. Un commit ou un commentaire suffit à la garder ouverte.
+          close-pr-message: >
+            Cette pull request est fermée faute d'activité. Elle peut être rouverte à tout moment.
+          stale-issue-message: >
+            Cette issue est inactive depuis 30 jours. Elle sera fermée dans 7 jours
+            sans nouvelle activité.
+          close-issue-message: >
+            Cette issue est fermée faute d'activité. Elle peut être rouverte à tout moment.
