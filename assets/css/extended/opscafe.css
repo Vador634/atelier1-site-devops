@@ -1,0 +1,45 @@
+/*
+ * Couleurs d'OpsCafé, reprises de la maquette (docs/maquette/design-system.md) :
+ * fond espresso, texte crème, accent ambre. Ce fichier surcharge les variables du
+ * thème PaperMod (mécanisme prévu par le thème, sans réécrire de gabarit). Le site
+ * est en mode sombre uniquement (defaultTheme = "dark" dans hugo.toml).
+ */
+:root[data-theme="dark"] {
+    --theme: #19120D;          /* fond : espresso */
+    --entry: #261E19;          /* cartes et encadrés */
+    --primary: #EFDFD7;        /* titres : crème */
+    --secondary: #C4AE9F;      /* métadonnées et résumés */
+    --tertiary: #4F453F;       /* bordures marquées */
+    --content: #D9C2B3;        /* texte courant */
+    --code-block-bg: #140D08;
+    --code-bg: #312823;
+    --border: #4F453F;
+}
+
+/* Accent ambre : nom du site, liens, citations, carte survolée */
+.logo a {
+    color: #FFB77D;
+}
+
+.post-content a,
+.toc a:hover,
+.breadcrumbs a:hover,
+#menu a:hover {
+    color: #FFB77D;
+}
+
+.post-content a {
+    box-shadow: 0 1px 0 #FFB77D;
+}
+
+.post-content blockquote {
+    border-inline-start-color: #E08E45;
+}
+
+.post-entry {
+    border-color: var(--border);
+}
+
+.post-entry:hover {
+    border-color: #E08E45;
+}
