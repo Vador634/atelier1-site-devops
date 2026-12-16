@@ -150,7 +150,8 @@ post-mortem et ouvrira la pull request, en vous citant comme auteur si vous le s
 
 ### GitOps commands (évolution prévue)
 
-> Ces commandes sont **documentées mais pas encore implémentées**. Elles décrivent l'évolution
+> Ces commandes sont **documentées mais pas implémentées** (voir
+> [pourquoi](#pourquoi-certaines-options-ne-sont-pas-implémentées)). Elles décrivent l'évolution
 > prévue du processus : piloter la vie d'une contribution depuis un commentaire de pull request.
 
 | Commande | Effet prévu |
@@ -187,6 +188,9 @@ Les options sont classées **par priorité décroissante** :
 | 8 | [Filtrage anti-spam](#8-filtrage-anti-spam) | ✅ En place |
 | 9 | [Signalement après publication](#9-signalement-après-publication) | ✅ En place |
 | 10 | [Détection des doublons](#10-détection-des-doublons) | ❌ Non implémentée |
+
+Les raisons des options non implémentées sont regroupées
+[en fin de section](#pourquoi-certaines-options-ne-sont-pas-implémentées).
 
 ### 1. Vérification automatique du modèle
 
@@ -274,11 +278,13 @@ Les options sont classées **par priorité décroissante** :
   qualité des leçons.
 - **Valeur** : le relecteur humain reçoit une PR déjà débroussaillée et une liste de points à
   vérifier. C'est le principal gain de temps en cas d'afflux.
-- **Faisabilité** : moyenne. Le skill [`moderer-post-mortem`](skills/) (issue #12) décrit la
-  procédure pour qu'un modérateur la lance avec son assistant IA. Pour l'automatiser, un
-  workflow peut appeler l'API d'un modèle de langage et publier son avis en commentaire.
-  L'avis reste **consultatif** : la décision finale appartient toujours à un humain, et la clé
-  d'API est stockée dans les secrets GitHub, jamais exposée aux PR venant de forks.
+- **Faisabilité** : moyenne. ❌ L'automatisation n'est **pas implémentée** (voir
+  [pourquoi](#pourquoi-certaines-options-ne-sont-pas-implémentées)). À la place, le skill
+  [`moderer-post-mortem`](skills/moderer-post-mortem/SKILL.md) décrit la procédure pour qu'un
+  modérateur la lance lui-même avec son assistant IA. Pour l'automatiser, un workflow pourrait
+  appeler l'API d'un modèle de langage et publier son avis en commentaire. L'avis resterait
+  **consultatif**, et la clé d'API serait stockée dans les secrets GitHub, jamais exposée aux
+  PR venant de forks.
 
 ### 7. Score de qualité automatique
 
@@ -288,8 +294,10 @@ Les options sont classées **par priorité décroissante** :
   commentaire avec le détail des points perdus.
 - **Valeur** : les relecteurs traitent d'abord les contributions les plus abouties, et les
   contributeurs savent exactement quoi améliorer sans attendre de retour humain.
-- **Faisabilité** : simple, en étendant `verifier-postmortems.py` (sortie dans le résumé du
-  job, ou commentaire via `actions/github-script`). Un label `score:élevé` ou `score:à-enrichir`
+- **Faisabilité** : simple, mais ❌ **pas implémenté** (voir
+  [pourquoi](#pourquoi-certaines-options-ne-sont-pas-implémentées)). Il suffirait d'étendre
+  `verifier-postmortems.py` (sortie dans le résumé du job, ou commentaire via
+  `actions/github-script`). Un label `score:élevé` ou `score:à-enrichir`
   peut s'ajouter à l'étiquetage de l'option 5. Le score **classe** les PR, il ne les bloque pas.
 
 ### 8. Filtrage anti-spam
@@ -329,7 +337,22 @@ Les options sont classées **par priorité décroissante** :
   éviter dix variantes du même incident et orienter le contributeur vers un enrichissement.
 - **Faisabilité** : simple. Un script compare le titre (similarité de texte, par exemple
   `difflib` en Python) et les tags (indice de Jaccard) avec les post-mortems déjà publiés, puis
-  publie un **avertissement** avec les liens des récits proches.
+  publie un **avertissement** avec les liens des récits proches. ❌ **Pas implémentée** (voir
+  ci-dessous).
+
+### Pourquoi certaines options ne sont pas implémentées
+
+Nous avons d'abord mis en place tout ce qui **bloque un risque** (options 1 à 4) et ce qui
+rend la modération praticable (5, 8 et 9). Les options restantes ont été écartées ou reportées
+pour des raisons de sécurité, de coût ou d'utilité.
+
+| Option | Raison principale | Ce qui la remplace aujourd'hui |
+|---|---|---|
+| **2. Extension** (domaines internes, noms de machine, noms propres) | **Faux positifs** : `.local` ou un nom propre apparaissent aussi dans des récits légitimes. Il faudrait un **avertissement** non bloquant, à calibrer sur de vrais textes ; reporté faute de temps. | La relecture humaine, guidée par la check-list d'anonymisation du skill de modération. |
+| **6. Pré-relecture IA automatique** | **Sécurité** : un post-mortem piégé peut contenir des consignes cachées adressées à l'IA (*injection de consignes*). Un workflow qui appelle une API avec un jeton en écriture sur des PR de forks élargit la surface d'attaque. S'y ajoutent le **coût** de l'API et la gestion de sa clé. | Le skill [`moderer-post-mortem`](skills/moderer-post-mortem/SKILL.md), lancé **par le modérateur** : l'IA reste consultative et n'agit jamais seule sur GitHub. |
+| **7. Score de qualité** | **Utilité limitée** : un score fondé sur des critères de forme (longueur, nombre d'étapes) récompense les textes longs plutôt que les bons récits. Reporté faute de temps. | La note sur 100 de la [grille de relecture](skills/moderer-post-mortem/grille-de-relecture.md), attribuée par un humain. |
+| **10. Doublons** | **Aucune utilité** à notre échelle : le site compte quelques récits, un relecteur repère un doublon d'un coup d'œil. À réévaluer au-delà d'une cinquantaine de post-mortems. | La relecture humaine. |
+| **GitOps commands** (`/approve`, `/publish`…) | **Doublon et risque** : GitHub offre déjà l'approbation et la fusion en un clic. Un robot qui fusionne sur simple commentaire devient un **chemin privilégié** vers la production, à protéger autant que la branche `main`. | Les revues et la fusion natives de GitHub, encadrées par la [protection de `main`](#3-protection-de-la-branche-main). |
 
 ## Skills
 
@@ -368,7 +391,8 @@ pour l'appliquer. Il reprend les processus décrits plus haut : un skill pour la
 - **Maquette** : [captures et sources Stitch](#maquette)
 - **Contribuer** : [parcours avec et sans Git, GitOps commands](#contribuer)
 - **Génération locale** : [construire et prévisualiser le site](docs/generation-locale.md)
-- **Modération** : [10 options par priorité décroissante](#modération-des-contributions)
+- **Modération** : [10 options par priorité décroissante](#modération-des-contributions),
+  leur état et [pourquoi certaines ne sont pas implémentées](#pourquoi-certaines-options-ne-sont-pas-implémentées)
 - **Skills** : [contribution et modération assistées par IA](#skills)
 
 ## Crédits
