@@ -28,6 +28,7 @@ Mets à jour cette liste quand une étape progresse (dans le même commit que le
 | 3. Contribution | Processus de contribution basé sur Git (GitOps commands possibles) | `README.md` | Fait : processus avec et sans Git, GitOps commands documentées, premier post-mortem d'exemple |
 | 4. Modération | Options classées par priorité décroissante : description, gain, faisabilité | `README.md` | Fait : 10 options classées dans le README (`docs/verification-automatique.md` pour le détail de la CI) |
 | 5. Skills | Au moins 2 skills (contribution, modération) + documents annexes | `skills/` | Fait : `rediger-post-mortem` (contribution) et `moderer-post-mortem` (modération), avec leurs annexes |
+| Atelier 2, 4. Pré-traitements | État de chaque option de modération, justification des options non implémentées | `README.md` | Fait : 7 options en place (1 à 5, 8, 9) ; 2 (extension), 6, 7, 10 et GitOps commands justifiées dans « Pourquoi certaines options ne sont pas implémentées » |
 
 ## Décisions prises
 

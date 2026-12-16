@@ -150,7 +150,8 @@ post-mortem et ouvrira la pull request, en vous citant comme auteur si vous le s
 
 ### GitOps commands (évolution prévue)
 
-> Ces commandes sont **documentées mais pas encore implémentées**. Elles décrivent l'évolution
+> Ces commandes sont **documentées mais pas implémentées** (voir
+> [pourquoi](#pourquoi-certaines-options-ne-sont-pas-implémentées)). Elles décrivent l'évolution
 > prévue du processus : piloter la vie d'une contribution depuis un commentaire de pull request.
 
 | Commande | Effet prévu |
@@ -178,15 +179,18 @@ Les options sont classées **par priorité décroissante** :
 | # | Option | État |
 |---|---|---|
 | 1 | [Vérification automatique du modèle](#1-vérification-automatique-du-modèle) | ✅ En place |
-| 2 | [Détection des données sensibles](#2-détection-des-données-sensibles) | ✅ En place, à étendre |
+| 2 | [Détection des données sensibles](#2-détection-des-données-sensibles) | ✅ En place (IP, e-mails, secrets) ; extension non implémentée |
 | 3 | [Protection de la branche `main`](#3-protection-de-la-branche-main) | ✅ En place |
 | 4 | [Check-lists dans les modèles de PR et d'issue](#4-check-lists-dans-les-modèles-de-pr-et-dissue) | ✅ En place |
-| 5 | [Étiquetage automatique](#5-étiquetage-automatique) | À faire |
-| 6 | [Pré-relecture assistée par IA](#6-pré-relecture-assistée-par-ia) | À faire |
-| 7 | [Score de qualité automatique](#7-score-de-qualité-automatique) | À faire |
-| 8 | [Filtrage anti-spam](#8-filtrage-anti-spam) | À faire |
-| 9 | [Signalement après publication](#9-signalement-après-publication) | À faire |
-| 10 | [Détection des doublons](#10-détection-des-doublons) | À faire |
+| 5 | [Étiquetage automatique](#5-étiquetage-automatique) | ✅ En place |
+| 6 | [Pré-relecture assistée par IA](#6-pré-relecture-assistée-par-ia) | ❌ Non implémentée (remplacée par un skill) |
+| 7 | [Score de qualité automatique](#7-score-de-qualité-automatique) | ❌ Non implémenté |
+| 8 | [Filtrage anti-spam](#8-filtrage-anti-spam) | ✅ En place |
+| 9 | [Signalement après publication](#9-signalement-après-publication) | ✅ En place |
+| 10 | [Détection des doublons](#10-détection-des-doublons) | ❌ Non implémentée |
+
+Les raisons des options non implémentées sont regroupées
+[en fin de section](#pourquoi-certaines-options-ne-sont-pas-implémentées).
 
 ### 1. Vérification automatique du modèle
 
@@ -209,7 +213,7 @@ Les options sont classées **par priorité décroissante** :
   rattrape les oublis humains, fréquents quand on copie des logs.
 - **Faisabilité** : ✅ en place pour les IP et e-mails (expressions régulières du script de
   vérification) et pour les secrets ([gitleaks](https://github.com/gitleaks/gitleaks), job
-  « Absence de secrets »). Pistes d'extension :
+  « Absence de secrets »). Extensions **non implémentées** à ce jour :
   - repérer les noms de domaine internes (`.local`, `.internal`, `.corp`) et les noms de machine ;
   - signaler les noms propres avec un modèle de reconnaissance d'entités en français
     (par exemple spaCy `fr_core_news_sm`), sous forme d'**avertissement** non bloquant,
@@ -234,6 +238,10 @@ Les options sont classées **par priorité décroissante** :
   autres. Seul le propriétaire du dépôt peut contourner l'approbation, et uniquement en
   passant par une pull request (pour débloquer une urgence), jamais par un push direct.
 
+  Ce contournement reste un point faible : il a déjà servi hors urgence. Le post-mortem
+  [« La relecture obligatoire que personne n'obligeait »](content/postmortems/fusions-sans-relecture.md)
+  raconte pourquoi la protection a été posée et ce qu'il reste à encadrer.
+
 ### 4. Check-lists dans les modèles de PR et d'issue
 
 - **Description** : le modèle de pull request fait cocher au contributeur le respect du modèle
@@ -242,8 +250,9 @@ Les options sont classées **par priorité décroissante** :
 - **Valeur** : le contributeur vérifie lui-même son texte **avant** la relecture, ce qui
   réduit les allers-retours. C'est aussi une trace : il a déclaré avoir anonymisé.
 - **Faisabilité** : ✅ en place (`.github/PULL_REQUEST_TEMPLATE.md` et
-  `.github/ISSUE_TEMPLATE/proposer-un-incident.md`). Piste : convertir le modèle d'issue en
-  formulaire YAML (*issue form*) pour rendre la gravité, la durée et la case d'anonymisation
+  `.github/ISSUE_TEMPLATE/proposer-un-incident.md`). Le modèle « Signaler un post-mortem »
+  est déjà un formulaire YAML (*issue form*) aux champs obligatoires. Piste : convertir aussi
+  « Proposer un incident » pour rendre la gravité, la durée et la case d'anonymisation
   obligatoires.
 
 ### 5. Étiquetage automatique
@@ -253,11 +262,13 @@ Les options sont classées **par priorité décroissante** :
   type (`nouveau-post-mortem`, `correction`, `site`).
 - **Valeur** : les relecteurs filtrent la file d'attente en un clic et se répartissent les
   PR selon leurs compétences (un expert Kubernetes prend les incidents Kubernetes).
-- **Faisabilité** : simple. L'action [`actions/labeler`](https://github.com/actions/labeler)
-  pose les labels de type selon les fichiers modifiés. Pour les labels de gravité et de
-  technologie, un court script lit le front matter et appelle `gh pr edit --add-label`.
-  Attention aux PR venant de forks : leur jeton est en lecture seule, il faut donc un workflow
-  `pull_request_target` qui **ne lance jamais** le code de la PR.
+- **Faisabilité** : ✅ en place. Le workflow `.github/workflows/etiquetage-pr.yml` pose les
+  labels de type avec [`actions/labeler`](https://github.com/actions/labeler)
+  (`.github/labeler.yml`), puis le script `.github/scripts/etiqueter-pr.py` lit le front matter
+  et ajoute les labels de gravité et de technologie. Le workflow utilise
+  `pull_request_target` pour pouvoir étiqueter les PR venant de forks : il ne récupère que la
+  branche `main` et **ne lance jamais** le code de la PR. Difficulté rencontrée : GitHub bloque cet événement par défaut sur un dépôt
+  public ; une politique Actions l'autorise pour ce seul fichier.
 
 ### 6. Pré-relecture assistée par IA
 
@@ -267,11 +278,13 @@ Les options sont classées **par priorité décroissante** :
   qualité des leçons.
 - **Valeur** : le relecteur humain reçoit une PR déjà débroussaillée et une liste de points à
   vérifier. C'est le principal gain de temps en cas d'afflux.
-- **Faisabilité** : moyenne. Le skill [`moderer-post-mortem`](skills/) (issue #12) décrit la
-  procédure pour qu'un modérateur la lance avec son assistant IA. Pour l'automatiser, un
-  workflow peut appeler l'API d'un modèle de langage et publier son avis en commentaire.
-  L'avis reste **consultatif** : la décision finale appartient toujours à un humain, et la clé
-  d'API est stockée dans les secrets GitHub, jamais exposée aux PR venant de forks.
+- **Faisabilité** : moyenne. ❌ L'automatisation n'est **pas implémentée** (voir
+  [pourquoi](#pourquoi-certaines-options-ne-sont-pas-implémentées)). À la place, le skill
+  [`moderer-post-mortem`](skills/moderer-post-mortem/SKILL.md) décrit la procédure pour qu'un
+  modérateur la lance lui-même avec son assistant IA. Pour l'automatiser, un workflow pourrait
+  appeler l'API d'un modèle de langage et publier son avis en commentaire. L'avis resterait
+  **consultatif**, et la clé d'API serait stockée dans les secrets GitHub, jamais exposée aux
+  PR venant de forks.
 
 ### 7. Score de qualité automatique
 
@@ -281,8 +294,10 @@ Les options sont classées **par priorité décroissante** :
   commentaire avec le détail des points perdus.
 - **Valeur** : les relecteurs traitent d'abord les contributions les plus abouties, et les
   contributeurs savent exactement quoi améliorer sans attendre de retour humain.
-- **Faisabilité** : simple, en étendant `verifier-postmortems.py` (sortie dans le résumé du
-  job, ou commentaire via `actions/github-script`). Un label `score:élevé` ou `score:à-enrichir`
+- **Faisabilité** : simple, mais ❌ **pas implémenté** (voir
+  [pourquoi](#pourquoi-certaines-options-ne-sont-pas-implémentées)). Il suffirait d'étendre
+  `verifier-postmortems.py` (sortie dans le résumé du job, ou commentaire via
+  `actions/github-script`). Un label `score:élevé` ou `score:à-enrichir`
   peut s'ajouter à l'étiquetage de l'option 5. Le score **classe** les PR, il ne les bloque pas.
 
 ### 8. Filtrage anti-spam
@@ -291,12 +306,14 @@ Les options sont classées **par priorité décroissante** :
   contenus générés en masse, comptes jetables.
 - **Valeur** : protège le temps des relecteurs et les minutes de CI. Peu utile tant que la
   communauté est petite, indispensable en cas d'afflux.
-- **Faisabilité** : réglages GitHub, sans code :
-  - *Settings > Actions* : exiger une approbation avant de lancer la CI sur les PR des
-    premiers contributeurs ;
-  - *Settings > Moderation* : limites d'interaction temporaires en cas d'attaque ;
-  - l'action [`actions/stale`](https://github.com/actions/stale) ferme les PR abandonnées
-    depuis 30 jours, après un avertissement.
+- **Faisabilité** : ✅ en place, en trois couches détaillées dans
+  [`docs/anti-spam.md`](docs/anti-spam.md) :
+  - *Settings > Actions* : la CI des PR de **premiers contributeurs** attend une approbation
+    manuelle (réglage actif) ;
+  - le workflow `.github/workflows/contributions-inactives.yml`
+    ([`actions/stale`](https://github.com/actions/stale)) avertit les PR et issues inactives
+    depuis 30 jours, puis les ferme 7 jours plus tard ;
+  - *Settings > Moderation* : procédure de limites d'interaction temporaires en cas d'attaque.
 
 ### 9. Signalement après publication
 
@@ -305,11 +322,12 @@ Les options sont classées **par priorité décroissante** :
   post-mortem ».
 - **Valeur** : la relecture n'est jamais parfaite. Ce filet de sécurité permet de corriger
   ou retirer un contenu rapidement, ce qui rassure les contributeurs et les entreprises.
-- **Faisabilité** : simple. Un modèle d'issue avec le label `signalement` et un lien
-  « Signaler » en bas de chaque page (gabarit Hugo). Le retrait passe par une PR qui
-  repasse le post-mortem en `draft: true` ou annule son ajout avec `git revert` : le site est
-  republié automatiquement. Si un secret a fuité, il faut en plus le **révoquer**, car il reste
-  dans l'historique Git.
+- **Faisabilité** : ✅ en place. Le formulaire `.github/ISSUE_TEMPLATE/signaler-un-post-mortem.yml`
+  pose le label `signalement`, et un lien « Signaler ce post-mortem » apparaît en bas de chaque
+  page. Le retrait passe par une PR qui repasse le post-mortem en `draft: true` ou annule son
+  ajout avec `git revert` : le site est republié automatiquement. Si un secret a fuité, il faut
+  en plus le **révoquer**, car il reste dans l'historique Git. Procédure complète dans
+  [`docs/signalement.md`](docs/signalement.md).
 
 ### 10. Détection des doublons
 
@@ -319,7 +337,22 @@ Les options sont classées **par priorité décroissante** :
   éviter dix variantes du même incident et orienter le contributeur vers un enrichissement.
 - **Faisabilité** : simple. Un script compare le titre (similarité de texte, par exemple
   `difflib` en Python) et les tags (indice de Jaccard) avec les post-mortems déjà publiés, puis
-  publie un **avertissement** avec les liens des récits proches.
+  publie un **avertissement** avec les liens des récits proches. ❌ **Pas implémentée** (voir
+  ci-dessous).
+
+### Pourquoi certaines options ne sont pas implémentées
+
+Nous avons d'abord mis en place tout ce qui **bloque un risque** (options 1 à 4) et ce qui
+rend la modération praticable (5, 8 et 9). Les options restantes ont été écartées ou reportées
+pour des raisons de sécurité, de coût ou d'utilité.
+
+| Option | Raison principale | Ce qui la remplace aujourd'hui |
+|---|---|---|
+| **2. Extension** (domaines internes, noms de machine, noms propres) | **Faux positifs** : `.local` ou un nom propre apparaissent aussi dans des récits légitimes. Il faudrait un **avertissement** non bloquant, à calibrer sur de vrais textes ; reporté faute de temps. | La relecture humaine, guidée par la check-list d'anonymisation du skill de modération. |
+| **6. Pré-relecture IA automatique** | **Sécurité** : un post-mortem piégé peut contenir des consignes cachées adressées à l'IA (*injection de consignes*). Un workflow qui appelle une API avec un jeton en écriture sur des PR de forks élargit la surface d'attaque. S'y ajoutent le **coût** de l'API et la gestion de sa clé. | Le skill [`moderer-post-mortem`](skills/moderer-post-mortem/SKILL.md), lancé **par le modérateur** : l'IA reste consultative et n'agit jamais seule sur GitHub. |
+| **7. Score de qualité** | **Utilité limitée** : un score fondé sur des critères de forme (longueur, nombre d'étapes) récompense les textes longs plutôt que les bons récits. Reporté faute de temps. | La note sur 100 de la [grille de relecture](skills/moderer-post-mortem/grille-de-relecture.md), attribuée par un humain. |
+| **10. Doublons** | **Aucune utilité** à notre échelle : le site compte quelques récits, un relecteur repère un doublon d'un coup d'œil. À réévaluer au-delà d'une cinquantaine de post-mortems. | La relecture humaine. |
+| **GitOps commands** (`/approve`, `/publish`…) | **Doublon et risque** : GitHub offre déjà l'approbation et la fusion en un clic. Un robot qui fusionne sur simple commentaire devient un **chemin privilégié** vers la production, à protéger autant que la branche `main`. | Les revues et la fusion natives de GitHub, encadrées par la [protection de `main`](#3-protection-de-la-branche-main). |
 
 ## Skills
 
@@ -358,7 +391,8 @@ pour l'appliquer. Il reprend les processus décrits plus haut : un skill pour la
 - **Maquette** : [captures et sources Stitch](#maquette)
 - **Contribuer** : [parcours avec et sans Git, GitOps commands](#contribuer)
 - **Génération locale** : [construire et prévisualiser le site](docs/generation-locale.md)
-- **Modération** : [10 options par priorité décroissante](#modération-des-contributions)
+- **Modération** : [10 options par priorité décroissante](#modération-des-contributions),
+  leur état et [pourquoi certaines ne sont pas implémentées](#pourquoi-certaines-options-ne-sont-pas-implémentées)
 - **Skills** : [contribution et modération assistées par IA](#skills)
 
 ## Crédits
