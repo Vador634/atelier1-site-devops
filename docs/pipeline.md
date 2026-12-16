@@ -60,7 +60,7 @@ dépôt. Le choix est discuté dans l'issue #37.
 | Un post-mortem fusionné n'apparaissait pas en ligne (#25) | Hugo ignore par défaut les contenus datés dans le futur : fusion à 15 h 48, date à 15 h 50 | `buildFuture = true` dans `hugo.toml` (#27) |
 | Des jobs obligatoires auraient bloqué certaines PR | Avec un filtre de chemins, un job jamais lancé reste en attente | Vérification lancée sur toutes les PR (#47) |
 | Le site généré n'était pas stocké dans le dépôt | `actions/deploy-pages` publie un artefact temporaire | Publication sur la branche `gh-pages` (#49) |
-| L'étiquetage échoue au démarrage (« Startup failure ») | Depuis le 2 décembre 2026, GitHub bloque `pull_request_target` par défaut sur les dépôts publics | Politique Actions limitée à `etiquetage-pr.yml`, à créer par un administrateur (suivi dans #53) |
+| L'étiquetage échoue au démarrage (« Startup failure ») | Depuis le 2 décembre 2026, GitHub bloque `pull_request_target` par défaut sur les dépôts publics | Politique Actions limitée à `etiquetage-pr.yml`, créée le 16/12/2026 (*Settings > Actions > Policies*, #53) |
 
 ## Reconstruire le site en local
 

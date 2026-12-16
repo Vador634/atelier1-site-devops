@@ -3,6 +3,10 @@
 # Sécurité : l'événement pull_request_target donne un jeton en écriture, même pour les PR
 # venant d'un fork. Ce workflow ne checkout donc QUE la branche de base (main) et ne lance
 # jamais le code de la PR : les post-mortems de la PR sont lus comme du texte via l'API GitHub.
+#
+# GitHub bloque pull_request_target par défaut sur les dépôts publics : une politique Actions
+# (Settings > Actions > Policies) l'autorise pour ce fichier uniquement. Si ce fichier est
+# renommé, la politique doit être mise à jour, sinon le workflow échoue au démarrage.
 name: Étiquetage des pull requests
 
 on:
