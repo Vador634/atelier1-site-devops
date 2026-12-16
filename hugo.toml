@@ -12,7 +12,9 @@ buildFuture = true
 
 [params]
   description = "Les incidents de prod se racontent autour d'un café"
-  defaultTheme = "auto"
+  # Mode sombre uniquement : les couleurs de la maquette sont dans assets/css/extended/opscafe.css.
+  defaultTheme = "dark"
+  disableThemeToggle = true
   ShowReadingTime = true
   ShowBreadCrumbs = true
   ShowPostNavLinks = true
