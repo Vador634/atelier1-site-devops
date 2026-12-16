@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Sécurité on OpsCafé</title><link>https://vador634.github.io/atelier1-site-devops/tags/s%C3%A9curit%C3%A9/</link><description>Recent content in Sécurité on OpsCafé</description><generator>Hugo</generator><language>fr-FR</language><lastBuildDate>Mon, 14 Dec 2026 11:00:00 +0100</lastBuildDate><atom:link href="https://vador634.github.io/atelier1-site-devops/tags/s%C3%A9curit%C3%A9/index.xml" rel="self" type="application/rss+xml"/><item><title>La relecture obligatoire que personne n'obligeait</title><link>https://vador634.github.io/atelier1-site-devops/postmortems/fusions-sans-relecture/</link><pubDate>Mon, 14 Dec 2026 11:00:00 +0100</pubDate><guid>https://vador634.github.io/atelier1-site-devops/postmortems/fusions-sans-relecture/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Quasi-incident : aucun contenu dangereux n&amp;rsquo;a été publié. Les chiffres et les heures
+proviennent de l&amp;rsquo;historique public des pull requests du dépôt.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="contexte"&gt;Contexte&lt;/h2&gt;
+&lt;p&gt;Une équipe de trois personnes construit un site communautaire statique, généré par Hugo et
+hébergé sur GitHub Pages. Tout passe par des pull requests : les contributions (des
+post-mortems), la documentation, mais aussi les workflows GitHub Actions qui vérifient les
+contributions et déploient le site. Chaque fusion sur &lt;code&gt;main&lt;/code&gt; est &lt;strong&gt;déployée en production
+automatiquement&lt;/strong&gt;, en quelques minutes.&lt;/p&gt;</description></item></channel></rss>
