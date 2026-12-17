@@ -1,0 +1,51 @@
+{{- /* Page « Contribuer », inspirée de la maquette (docs/maquette/contribuer.png).
+       Le site est statique : toute contribution passe par GitHub, cette page explique comment. */ -}}
+{{- define "main" }}
+{{- $depot := "https://github.com/Vador634/atelier1-site-devops" }}
+<div class="accueil">
+  <section class="hero">
+    <p class="surtitre">Contribuer</p>
+    <h1>Raconte ton incident de prod</h1>
+    <p class="hero-texte">OpsCafé est un site statique : il n'a ni compte ni formulaire. Chaque récit
+      arrive par <strong>GitHub</strong>, où il est vérifié automatiquement puis relu par un membre de
+      l'équipe avant d'être publié. Deux façons d'y arriver :</p>
+  </section>
+
+  <div class="parcours">
+    <section class="parcours-carte">
+      <span class="badge badge-mineure">Sans Git</span>
+      <h2>Raconte-le avec tes mots</h2>
+      <p>Tu n'as pas besoin de connaître Git. Tu décris l'incident dans un formulaire, et un membre de
+        l'équipe le met en forme de post-mortem et le propose à ta place.</p>
+      <ol>
+        <li>Ouvre le formulaire « Proposer un incident » (compte GitHub gratuit).</li>
+        <li>Raconte le contexte, le déroulé, la cause et ce que vous avez retenu.</li>
+        <li>L'équipe rédige le post-mortem, te cite comme auteur si tu le souhaites, puis le publie après relecture.</li>
+      </ol>
+      <a class="bouton bouton-principal" href="{{ $depot }}/issues/new?template=proposer-un-incident.md" rel="noopener">Proposer un incident</a>
+    </section>
+
+    <section class="parcours-carte">
+      <span class="badge badge-majeure">Avec Git</span>
+      <h2>Propose ton post-mortem</h2>
+      <p>Tu écris directement le post-mortem au bon format et tu ouvres une pull request.</p>
+      <ol>
+        <li>Forke le dépôt et crée une branche.</li>
+        <li>Génère ton fichier avec <code>hugo new postmortems/mon-incident.md</code>.</li>
+        <li>Remplis les 6 sections et anonymise : ni client, ni IP, ni secret.</li>
+        <li>Ouvre une pull request : la CI vérifie, un relecteur approuve, la fusion publie.</li>
+      </ol>
+      <a class="bouton bouton-secondaire" href="{{ $depot }}#contribuer" rel="noopener">Lire le guide complet</a>
+    </section>
+  </div>
+
+  <section>
+    <div class="section-titre"><h2>Les règles d'or</h2></div>
+    <div class="etapes">
+      <div class="etape"><span>1</span><h3>Anonymiser</h3><p>Aucun nom de client, d'entreprise ou de collègue, aucune adresse IP, aucun secret.</p></div>
+      <div class="etape"><span>2</span><h3>Rester blameless</h3><p>On décrit des faits et des causes, jamais des coupables.</p></div>
+      <div class="etape"><span>3</span><h3>Suivre le modèle</h3><p>Contexte, chronologie, impact, cause racine, correctifs, leçons apprises.</p></div>
+    </div>
+  </section>
+</div>
+{{- end }}

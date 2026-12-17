@@ -307,3 +307,44 @@
     max-width: none;
     margin: 24px 0 0;
 }
+
+/* ---------- Page « Contribuer » ---------- */
+.parcours {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.parcours-carte {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.parcours-carte h2 {
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.parcours-carte p,
+.parcours-carte li {
+    color: var(--content);
+    font-size: 16px;
+}
+
+.parcours-carte ol {
+    padding-inline-start: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.parcours-carte .bouton {
+    margin-top: 8px;
+}

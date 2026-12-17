@@ -33,3 +33,7 @@ OpsCafé rassemble des post-mortems d'incidents de production, anonymisés et pr
     name = "Post-mortems"
     pageRef = "/postmortems"
     weight = 10
+  [[menus.main]]
+    name = "Contribuer"
+    pageRef = "/contribuer"
+    weight = 20
