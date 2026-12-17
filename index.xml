@@ -25,4 +25,4 @@ automatiquement&lt;/strong&gt;, en quelques minutes.&lt;/p&gt;</description></it
 sur une machine virtuelle unique. Le certificat TLS du domaine public est délivré par
 Let&amp;rsquo;s Encrypt et renouvelé automatiquement par certbot, lancé chaque nuit par une tâche cron.&lt;/p&gt;
 &lt;p&gt;Trois mois plus tôt, la machine virtuelle avait été recréée à partir d&amp;rsquo;une image plus récente,
-lors d&amp;rsquo;une migration chez un nouvel hébergeur. Le site fonctionnait normalement depuis.&lt;/p&gt;</description></item></channel></rss>
+lors d&amp;rsquo;une migration chez un nouvel hébergeur. Le site fonctionnait normalement depuis.&lt;/p&gt;</description></item><item><title>Contribuer</title><link>https://vador634.github.io/atelier1-site-devops/contribuer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://vador634.github.io/atelier1-site-devops/contribuer/</guid><description>Raconter un incident de production sur OpsCafé, avec ou sans Git.</description></item></channel></rss>
