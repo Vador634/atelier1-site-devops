@@ -1,0 +1,17 @@
+{{- /* Carte d'un post-mortem, reprise de la maquette (docs/maquette/accueil.png) :
+       badge de gravité, durée, date, titre, résumé et technologies. */ -}}
+{{- $gravite := .Params.gravite | default "" }}
+<article class="carte">
+  <div class="carte-haut">
+    {{- with $gravite }}<span class="badge badge-{{ . }}">{{ . | title }}</span>{{ end }}
+    {{- with .Params.duree_incident }}<span class="carte-duree">⏱ {{ . }}</span>{{ end }}
+    <span class="carte-date">{{ .Date | time.Format ":date_medium" }}</span>
+  </div>
+  <h3 class="carte-titre"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p class="carte-resume">{{ .Summary | plainify | htmlUnescape | replaceRE "^\\s*Contexte\\s+" "" | truncate 150 }}</p>
+  {{- with .Params.technologies }}
+  <div class="carte-tags">
+    {{- range first 3 . }}<span class="tag">{{ . }}</span>{{ end }}
+  </div>
+  {{- end }}
+</article>

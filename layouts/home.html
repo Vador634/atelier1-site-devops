@@ -1,0 +1,48 @@
+{{- /* Page d'accueil d'OpsCafé, inspirée de la maquette Stitch (docs/maquette/accueil.png).
+       Remplace uniquement l'accueil du thème PaperMod ; les autres pages restent celles du thème. */ -}}
+{{- define "main" }}
+{{- $postmortems := where site.RegularPages "Section" "postmortems" }}
+<div class="accueil">
+  <section class="hero">
+    <p class="surtitre">Retours d'expérience DevOps</p>
+    <h1>Les incidents de prod se racontent autour d'un café</h1>
+    <p class="hero-texte">Des post-mortems d'incidents de production, anonymisés et sans chasse aux coupables :
+      chronologies réelles, causes racines et correctifs applicables dès demain matin.</p>
+    <div class="hero-boutons">
+      <a class="bouton bouton-principal" href="{{ "postmortems/" | relURL }}">Lire les post-mortems</a>
+      <a class="bouton bouton-secondaire" href="https://github.com/Vador634/atelier1-site-devops#contribuer" rel="noopener">Raconter mon incident</a>
+    </div>
+  </section>
+
+  <section class="chiffres">
+    <div><strong>{{ len $postmortems }}</strong><span>post-mortems publiés</span></div>
+    <div><strong>100 %</strong><span>proposés par pull request</span></div>
+    <div><strong>3</strong><span>vérifications automatiques</span></div>
+    <div><strong>1</strong><span>relecture humaine obligatoire</span></div>
+  </section>
+
+  <section>
+    <div class="section-titre">
+      <h2>Derniers post-mortems</h2>
+      <a href="{{ "postmortems/" | relURL }}">Tout voir →</a>
+    </div>
+    <div class="grille">
+      {{- range first 6 $postmortems.ByDate.Reverse }}
+      {{- partial "carte-postmortem.html" . }}
+      {{- end }}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-titre"><h2>Comment ça marche</h2></div>
+    <div class="etapes">
+      <div class="etape"><span>1</span><h3>Raconter</h3><p>Avec Git (<code>hugo new</code> et une pull request) ou sans Git, par une issue « Proposer un incident ».</p></div>
+      <div class="etape"><span>2</span><h3>Vérifier</h3><p>La CI contrôle le modèle, les données sensibles et la construction du site.</p></div>
+      <div class="etape"><span>3</span><h3>Publier</h3><p>Un membre de l'équipe relit et approuve : la fusion met le récit en ligne automatiquement.</p></div>
+    </div>
+  </section>
+
+  <p class="accueil-pied">Contenu ajouté par pull request sur GitHub ·
+    <a href="https://github.com/Vador634/atelier1-site-devops" rel="noopener">voir le dépôt</a></p>
+</div>
+{{- end }}

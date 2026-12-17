@@ -1,0 +1,15 @@
+{{- /* Liste des post-mortems sous forme de cartes, comme sur l'accueil. */ -}}
+{{- define "main" }}
+<div class="accueil">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+  </header>
+  <div class="grille">
+    {{- range .Pages.ByDate.Reverse }}
+    {{- partial "carte-postmortem.html" . }}
+    {{- end }}
+  </div>
+</div>
+{{- end }}
